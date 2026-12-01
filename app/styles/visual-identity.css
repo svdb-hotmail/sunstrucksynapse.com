@@ -152,8 +152,11 @@
   color: var(--identity-ink);
 }
 .listener-shell .radio-home .label-feature[data-identity] h1,
-.listener-shell .radio-home .label-feature[data-identity] a {
+.listener-shell .radio-home .label-feature[data-identity] a:not(.label-feature__artist) {
   color: var(--identity-ink);
+}
+.listener-shell .radio-home .label-feature[data-identity] .label-feature__artist {
+  color: var(--skin-accent);
 }
 .listener-shell .radio-home .label-feature[data-identity] .label-feature__eyebrow {
   color: var(--identity-ink);

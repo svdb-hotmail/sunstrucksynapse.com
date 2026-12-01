@@ -8,6 +8,7 @@ import { MediaFormatIcon } from "~/components/MediaFormatIcon";
 import { ListenerIcon } from "~/design-system/ListenerIcon";
 import { trackLabel } from "~/design-system/track-label";
 import { Artwork } from "~/design-system/Artwork";
+import { UserRound } from "lucide-react";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/config/brand";
 import { catalogueStateCopy } from "~/services/catalogue";
 import { listeningSelection } from "~/services/listening";
@@ -202,13 +203,17 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
             )}
           </div>
           <div className="label-feature__copy" data-snow-shield>
-            <span className="label-feature__eyebrow">SUNSYN / Featured listening</span>
+            <span className="label-feature__eyebrow">
+              SUNSYN / Featured {featured.mediaKind === "video" ? "video" : "track"}
+            </span>
             <h1 id="feature-title" ref={featureTitleRef}>
               {featured.release.title}
             </h1>
             <Link className="label-feature__artist" to={featured.creator.href}>
+              <UserRound aria-hidden="true" />
               {featured.creator.name}
             </Link>
+            <p className="label-feature__track-title">{featured.description.title}</p>
             <div className="label-feature__actions">
               <button
                 type="button"
@@ -217,12 +222,9 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
               >
                 <ListenerIcon name="play" /> Play
               </button>
-              <Link to={featured.release.href}>
-                Explore release <ListenerIcon name="arrow" size={16} />
-              </Link>
               {featuredTracks.length > 1 ? (
                 <button className="label-feature__another" type="button" onClick={showNextFeatured}>
-                  Next feature <ListenerIcon name="arrow" size={16} />
+                  Next Feature <ListenerIcon name="arrow" size={16} />
                 </button>
               ) : null}
             </div>
@@ -283,6 +285,7 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
                           </Link>
                         </h3>
                         <Link className="label-discovery__artist" to={track.creator.href}>
+                          <UserRound aria-hidden="true" />
                           {track.creator.name}
                         </Link>
                       </div>
