@@ -1,5 +1,5 @@
 /* Visitor skin applies to the public listener shell. Light/dark remains independent. */
-[data-skin="editorial"] .listener-shell {
+[data-skin="editorial"] :is(.listener-shell, .queue-pullout) {
   --brand-about-art: url("/assets/brand/editorial/about-disc.webp");
   --brand-station-icon: url("/assets/brand/editorial/station-icon-128.webp");
   --site-page: #eee7d9;
@@ -13,7 +13,7 @@
   --site-display: Georgia, "Times New Roman", serif;
   --site-radius: 4px;
 }
-[data-theme="dark"][data-skin="editorial"] .listener-shell {
+[data-theme="dark"][data-skin="editorial"] :is(.listener-shell, .queue-pullout) {
   --site-page: #28231f;
   --site-panel: #302923;
   --site-card: #393027;
@@ -23,7 +23,7 @@
   --site-accent: #df8671;
   --site-button-ink: #251d19;
 }
-[data-skin="underground"] .listener-shell {
+[data-skin="underground"] :is(.listener-shell, .queue-pullout) {
   --brand-about-art: url("/assets/brand/underground/about-disc.webp");
   --brand-station-icon: url("/assets/brand/underground/station-icon-128.webp");
   --site-page: #ebe5d8;
@@ -37,7 +37,7 @@
   --site-display: Impact, "Arial Narrow", sans-serif;
   --site-radius: 0px;
 }
-[data-theme="dark"][data-skin="underground"] .listener-shell {
+[data-theme="dark"][data-skin="underground"] :is(.listener-shell, .queue-pullout) {
   --site-page: #151413;
   --site-panel: #211d1a;
   --site-card: #2c251f;
@@ -47,7 +47,7 @@
   --site-accent: #f1613f;
   --site-button-ink: #151413;
 }
-[data-skin="synth"] .listener-shell {
+[data-skin="synth"] :is(.listener-shell, .queue-pullout) {
   --brand-about-art: url("/assets/brand/synth/about-disc.webp");
   --brand-station-icon: url("/assets/brand/synth/station-icon-128.webp");
   --site-page: #eae7fa;
@@ -61,7 +61,7 @@
   --site-display: Orbitron, "Arial Black", sans-serif;
   --site-radius: 16px;
 }
-[data-theme="dark"][data-skin="synth"] .listener-shell {
+[data-theme="dark"][data-skin="synth"] :is(.listener-shell, .queue-pullout) {
   --site-page: #100e2a;
   --site-panel: #1d1839;
   --site-card: #292149;
@@ -70,6 +70,23 @@
   --site-line: #6655a0;
   --site-accent: #64e4dd;
   --site-button-ink: #100e2a;
+}
+
+[data-skin] .queue-pullout {
+  --color-surface-panel: var(--site-panel);
+  --color-surface-topbar: var(--site-card);
+  --color-content-primary: var(--site-ink);
+  --color-content-secondary: var(--site-muted);
+  --color-border-subtle: var(--site-line);
+  --color-border-control: var(--site-line);
+  --color-focus-ring: var(--site-accent);
+  --color-accent-violet: var(--site-accent);
+  --border-subtle: 1px solid var(--site-line);
+  --queue-current-surface: color-mix(in srgb, var(--site-accent) 12%, var(--site-panel));
+  --queue-current-accent: var(--site-accent);
+  --queue-current-title: var(--site-ink);
+  --queue-current-label: var(--site-accent);
+  --queue-current-secondary: var(--site-muted);
 }
 
 [data-skin] .listener-shell {
@@ -169,7 +186,7 @@
   color: var(--site-button-ink);
 }
 [data-skin] .listener-shell .card-actions .listener-track__play,
-[data-skin] .listener-shell .track-row .track-queue {
+[data-skin] .listener-shell .track-row .track-queue:not(.cover-queue) {
   color: var(--site-accent);
   border-color: var(--site-line);
   background: var(--site-panel);
@@ -304,7 +321,7 @@
   }
 }
 
-[data-skin="pixel"] .listener-shell {
+[data-skin="pixel"] :is(.listener-shell, .queue-pullout) {
   --brand-about-art: url("/assets/brand/pixel/about-disc.webp");
   --brand-station-icon: url("/assets/brand/pixel/station-icon-128.webp");
 }

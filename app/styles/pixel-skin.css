@@ -13,7 +13,7 @@
   font-style: normal;
   font-display: swap;
 }
-[data-skin="pixel"] .listener-shell {
+[data-skin="pixel"] :is(.listener-shell, .queue-pullout) {
   --site-page: #e9e4d2;
   --site-panel: #f8f2df;
   --site-card: #fff9e9;
@@ -26,7 +26,7 @@
   --site-hero-display: "Jersey 20", "Pixelify Sans", monospace;
   --site-radius: 0px;
 }
-[data-theme="dark"][data-skin="pixel"] .listener-shell {
+[data-theme="dark"][data-skin="pixel"] :is(.listener-shell, .queue-pullout) {
   --site-page: #171728;
   --site-panel: #22243a;
   --site-card: #2d3048;

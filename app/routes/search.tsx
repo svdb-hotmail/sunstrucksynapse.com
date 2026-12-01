@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { data, Form, Link, useOutletContext } from "react-router";
 
+import { AlbumSnow, SnowClearButton, useWinterSnowSeason } from "~/components/AlbumSnow";
 import { CatalogueCard } from "~/components/CatalogueCard";
 import { DiscoveryFacet } from "~/components/DiscoveryFacet";
 import { SITE_NAME } from "~/config/brand";
@@ -74,7 +75,9 @@ export const meta = () => [{ title: `Search | ${SITE_NAME}` }];
 
 export default function SearchRoute({ loaderData }: Route.ComponentProps) {
   const player = useOutletContext<PlayerOutletContext>();
+  const winterSnow = useWinterSnowSeason();
   const { filters, view, page, pageCount, total, results, options } = loaderData;
+  const resultNoun = view === "videos" ? "video" : "track";
   const [searchOpen, setSearchOpen] = useState(Boolean(filters.query));
   const active = Boolean(
     filters.query || filters.genre || filters.mood || filters.year || filters.process,
@@ -99,11 +102,17 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
     return `/search?${query}`;
   };
   return (
-    <section className="entity-page listener-explore">
-      <h1>Explore</h1>
+    <section className="entity-page listener-explore" data-winter-snow={winterSnow || undefined}>
+      {winterSnow && <AlbumSnow />}
+      <h1 data-snow-shield>Explore</h1>
       <nav className="explore-tabs" aria-label="Explore views">
         {EXPLORE_VIEWS.map((entry) => (
-          <Link key={entry} to={hrefFor(entry)} aria-current={entry === view ? "page" : undefined}>
+          <Link
+            key={entry}
+            to={hrefFor(entry)}
+            aria-current={entry === view ? "page" : undefined}
+            data-snow-shield
+          >
             {entry}
           </Link>
         ))}
@@ -119,17 +128,18 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
           <input type="hidden" name="q" value={filters.query} />
         ) : null}
         <div className="explore-toolbar">
-          <p className="explore-count" role="status">
+          <p className="explore-count" role="status" data-snow-shield>
             {total
-              ? `${total} ${total === 1 ? "track" : "tracks"}${pageCount > 1 ? ` · page ${page} of ${pageCount}` : ""}`
+              ? `${total} ${resultNoun}${total === 1 ? "" : "s"}${pageCount > 1 ? ` · page ${page} of ${pageCount}` : ""}`
               : active
-                ? "No tracks match here. Clear a filter or choose another view."
-                : "No tracks in this view yet. Choose another view."}
+                ? `No ${resultNoun}s match here. Clear a filter or choose another view.`
+                : `No ${resultNoun}s in this view yet. Choose another view.`}
           </p>
           <div className="explore-toolbar__actions">
             <button
               type="button"
               className="explore-tool"
+              data-snow-shield
               aria-label={searchOpen ? "Hide search" : "Show search"}
               aria-expanded={searchOpen}
               aria-controls="explore-search-fields"
@@ -141,12 +151,13 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
             <details className="listener-filters">
               <summary
                 className="explore-tool"
+                data-snow-shield
                 aria-label={`Filters${activeCount ? `, ${activeCount} applied` : ""}`}
               >
                 <SlidersHorizontal aria-hidden="true" size={20} />
                 {activeCount ? <span className="explore-tool__count">{activeCount}</span> : null}
               </summary>
-              <div className="listener-filters__fields">
+              <div className="listener-filters__fields" data-snow-shield>
                 {options.genres.length || filters.genre ? (
                   <DiscoveryFacet
                     name="genre"
@@ -190,8 +201,10 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         </div>
         {searchOpen ? (
           <div id="explore-search-fields" className="explore-search-fields">
-            <label htmlFor="listener-query">Search artists, releases and tracks</label>
-            <div className="listener-search__query">
+            <label htmlFor="listener-query" data-snow-shield>
+              Search artists, releases and tracks
+            </label>
+            <div className="listener-search__query" data-snow-shield>
               <input
                 id="listener-query"
                 name="q"
@@ -206,7 +219,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
           <div id="explore-search-fields" hidden />
         )}
         {active ? (
-          <Link to={`/search?view=${view}`} preventScrollReset>
+          <Link to={`/search?view=${view}`} preventScrollReset data-snow-shield>
             Clear search & filters
           </Link>
         ) : null}
@@ -214,10 +227,13 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
       {results.length ? (
         <ol className="explore-grid" data-view={view}>
           {results.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} data-snow-surface={item.id}>
+              {winterSnow && <SnowClearButton surface={item.id} title={item.release.title} />}
               <CatalogueCard
                 item={item}
                 explore
+                coverPlayback={view === "featured"}
+                showFormat={view !== "videos" && view !== "audio"}
                 isSelected={player.selectedItemId === item.id}
                 isPlaying={player.playingItemId === item.id}
                 isQueued={
@@ -231,7 +247,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         </ol>
       ) : null}
       {pageCount > 1 ? (
-        <nav className="explore-pages" aria-label="Explore pages">
+        <nav className="explore-pages" aria-label="Explore pages" data-snow-shield>
           {page > 1 ? <Link to={hrefFor(view, page - 1)}>Previous</Link> : <span />}
           <span>
             Page {page} of {pageCount}

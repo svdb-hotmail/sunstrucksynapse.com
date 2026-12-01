@@ -38,13 +38,13 @@ describe("visitor skin", () => {
     run(window, document, { random: () => 0.9, floor: Math.floor });
     expect(document.documentElement.dataset.skin).toBe("synth");
     expect(values.get(SKIN_STORAGE_KEY)).toBe("synth");
-    expect(faviconAttributes.get("href")).toBe("/assets/brand/synth/station-icon-128.png");
+    expect(faviconAttributes.get("href")).toBe("/assets/brand/synth/favicon-128.png");
     run(window, document, { random: () => 0, floor: Math.floor });
     expect(document.documentElement.dataset.skin).toBe("synth");
     window.location.search = "?skin=underground";
     run(window, document, { random: () => 0, floor: Math.floor });
     expect(document.documentElement.dataset.skin).toBe("underground");
     expect(values.get(SKIN_STORAGE_KEY)).toBe("underground");
-    expect(faviconAttributes.get("href")).toBe("/assets/brand/underground/station-icon-128.png");
+    expect(faviconAttributes.get("href")).toBe("/assets/brand/underground/favicon-128.png");
   });
 });

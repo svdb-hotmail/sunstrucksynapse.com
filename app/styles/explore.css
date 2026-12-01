@@ -116,6 +116,12 @@
 .listener-shell .explore-grid > li {
   min-width: 0;
 }
+.listener-shell .listener-explore[data-winter-snow] .explore-grid > li {
+  position: relative;
+}
+.listener-shell .listener-explore[data-winter-snow] .explore-card:hover {
+  z-index: 4;
+}
 .listener-shell .explore-grid .explore-card {
   position: relative;
   display: flex;
@@ -160,6 +166,15 @@
 .listener-shell .explore-grid[data-view="featured"] .explore-card {
   padding: 0;
 }
+.listener-shell .explore-grid[data-view="featured"] .cover-with-play {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.listener-shell .explore-grid[data-view="featured"] .cover-with-play .media-card-select,
+.listener-shell .explore-grid[data-view="featured"] .cover-with-play .artwork {
+  height: 100%;
+}
 .listener-shell .explore-grid[data-view="featured"] .media-card-select .artwork {
   border: 0;
 }
@@ -171,11 +186,30 @@
   gap: 0.35rem;
   padding: 1rem;
 }
+.listener-shell .explore-grid[data-view="featured"] .explore-card .media-card-body {
+  align-self: stretch;
+  gap: 0.25rem;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
 .listener-shell .explore-grid .explore-card .media-card-title {
   display: block;
   color: var(--site-ink);
-  font: 700 clamp(1rem, 1.5vw, 1.2rem) / 1.3 var(--font-family-interface);
+  font: 500 clamp(1.35rem, 2.5vw, 2rem) / 1.05 var(--site-display);
+  overflow-wrap: anywhere;
   text-decoration: none;
+}
+[data-skin="underground"] .listener-shell .explore-grid .explore-card .media-card-title {
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+[data-skin="pixel"] .listener-shell .explore-grid .explore-card .media-card-title {
+  font-weight: 900;
+  letter-spacing: 0.035em;
+}
+[data-skin="synth"] .listener-shell .explore-grid[data-view="featured"] .media-card-title {
+  font-size: clamp(1rem, 1.6vw, 1.45rem);
+  line-height: 1.35;
 }
 .listener-shell .explore-grid .explore-card .media-card-title::after {
   content: "";
@@ -186,20 +220,33 @@
 .listener-shell .explore-grid .explore-card .media-card-description {
   display: block;
   color: var(--site-muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.45;
 }
 .listener-shell .explore-grid .explore-card .media-card-artist {
   position: relative;
   z-index: 2;
-  color: var(--site-ink);
+  color: var(--site-accent);
   text-decoration-color: var(--site-line);
+}
+.listener-shell .explore-grid[data-view="featured"] .media-card-description {
+  align-self: stretch;
+  text-align: center;
+}
+.listener-shell .explore-grid[data-view="featured"] .explore-card .media-card-artist {
+  color: var(--site-ink);
+}
+.listener-shell .explore-grid .media-card-album {
+  display: block;
+  color: var(--site-accent);
+  overflow-wrap: anywhere;
 }
 .listener-shell .explore-grid .explore-card .card-actions {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
   width: 100%;
   margin-top: auto;

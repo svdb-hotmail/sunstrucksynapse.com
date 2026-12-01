@@ -417,6 +417,21 @@ export default function App() {
           onClearQueue={clearQueueAndPlayback}
           onClearHistory={() => setSessionHistory([])}
           onRemoveQueueEntry={(itemId) => changeQueue(removeQueueItem(queue, itemId))}
+          onPlayQueueEntry={(itemId) => {
+            const entry = queue.find((queued) => queued.itemId === itemId);
+            const item = itemsById.get(itemId);
+            if (!entry || !item?.media) return;
+            setPlaybackScope(
+              queuedPlaybackScope(queue, entry, playbackScope, player.selectedItemId),
+            );
+            setQueue((current) => removeQueueItem(current, itemId));
+            requestPlayback(
+              item,
+              entry.collectionId,
+              undefined,
+              playbackScope ? player.origin : entry,
+            );
+          }}
           onMoveQueueEntry={(itemId, direction) => {
             const index = queue.findIndex((entry) => entry.itemId === itemId);
             const nextIndex = index + direction;

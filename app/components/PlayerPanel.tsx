@@ -30,6 +30,7 @@ export interface PlayerPanelProps {
   onPlaybackStateChange?: (itemId: string | null) => void;
   onMoveQueueEntry?: (itemId: string, direction: -1 | 1) => void;
   onReorderQueueEntry?: (itemId: string, targetItemId: string) => void;
+  onPlayQueueEntry?: (itemId: string) => void;
   onClearQueue: () => void;
   onClearHistory?: () => void;
   onRemoveQueueEntry: (itemId: string) => void;
@@ -75,6 +76,7 @@ export const PlayerPanel = forwardRef<HTMLElement, PlayerPanelProps>(function Pl
     onPlaybackStateChange,
     onMoveQueueEntry,
     onReorderQueueEntry,
+    onPlayQueueEntry,
   },
   ref,
 ) {
@@ -684,6 +686,7 @@ export const PlayerPanel = forwardRef<HTMLElement, PlayerPanelProps>(function Pl
             onRemove={onRemoveQueueEntry}
             onMove={onMoveQueueEntry}
             onReorder={onReorderQueueEntry}
+            onPlayNow={onPlayQueueEntry}
             currentEntry={
               item
                 ? {
