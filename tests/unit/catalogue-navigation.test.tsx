@@ -85,7 +85,7 @@ describe("radio listener navigation", () => {
         { id: "stillith", slug: "stillith", name: "Stillith", description: null, items: [item] },
       ],
     });
-    expect(markup).toContain("Featured listening");
+    expect(markup).toContain("SUNSYN / Featured track");
     expect(markup).toContain(" Play</button>");
     expect(markup).not.toContain('id="audio"');
     expect(markup).not.toContain('id="video"');
