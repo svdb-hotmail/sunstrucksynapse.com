@@ -311,6 +311,63 @@
     0 0 0 6px var(--skin-accent),
     0 25px 65px #d85bdb80;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .listener-shell .cover-tilt {
+    position: relative;
+  }
+  .listener-shell .cover-tilt::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: var(--skin-radius);
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, var(--cover-light-color, #fff), transparent 65%);
+    opacity: 0;
+    transition: opacity 450ms ease;
+  }
+  .listener-shell .radio-home .label-feature[data-playing="true"] .label-feature__art::after {
+    animation: featured-cover-light 8s var(--cover-light-timing, ease-in-out) infinite alternate;
+  }
+  .listener-shell .radio-home .label-feature .label-feature__art:focus-visible::after {
+    opacity: 0.22;
+    animation: none;
+  }
+  [data-skin="pixel"] .listener-shell .cover-tilt {
+    --cover-light-color: #ffc682;
+    --cover-light-timing: steps(4, end);
+  }
+  [data-skin="synth"] .listener-shell .cover-tilt {
+    --cover-light-color: #e8adff;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .listener-shell .cover-tilt > :is(.artwork, img),
+  .listener-shell .cover-tilt::after {
+    transform: perspective(850px) rotateX(var(--cover-tilt-x, 0deg))
+      rotateY(var(--cover-tilt-y, 0deg));
+    transition:
+      transform 220ms ease-out,
+      opacity 450ms ease;
+  }
+  .listener-shell .cover-tilt:hover > :is(.artwork, img),
+  .listener-shell .cover-tilt:hover::after {
+    transition: opacity 450ms ease;
+  }
+  .listener-shell .cover-tilt:hover::after,
+  .listener-shell .radio-home .label-feature[data-playing="true"] .cover-tilt:hover::after {
+    opacity: 0.08;
+    animation: none;
+  }
+}
+@keyframes featured-cover-light {
+  from {
+    opacity: 0.03;
+  }
+  to {
+    opacity: 0.18;
+  }
+}
 [data-skin="synth"] .listener-shell .label-feature h1 {
   font-size: clamp(2rem, 3vw, 3rem);
   font-weight: 800;

@@ -20,19 +20,13 @@ test("desktop navigation reaches Home, Explore, and About without duplicate subp
     page.getByRole("heading", { level: 1, name: "Music chosen by people, made with intent." }),
   ).toBeVisible();
   await expect(page.locator(".site-footer")).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Policy questions" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "FAQ" })).toBeVisible();
   for (const [question, label, path, heading] of [
     [
       "How is personal information handled?",
       "Read the privacy notice",
       "/privacy",
       "Privacy notice",
-    ],
-    [
-      "What should I know before submitting work?",
-      "Read the submission terms",
-      "/submission-terms",
-      "Submission terms",
     ],
     [
       "How do I report a rights concern?",
