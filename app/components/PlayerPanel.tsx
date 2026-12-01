@@ -9,6 +9,7 @@ import { StationMark } from "~/design-system/StationMark";
 import { ListenerIcon } from "~/design-system/ListenerIcon";
 import { MediaButton } from "~/design-system/MediaButton";
 import { Button } from "~/design-system/Button";
+import { useArtworkSource } from "~/design-system/site-skin-context";
 import { SITE_URL } from "~/config/brand";
 import { PlaybackCoordinator } from "~/services/playback-coordinator";
 import { recordPlaybackEvent } from "~/services/analytics.client";
@@ -106,9 +107,12 @@ export const PlayerPanel = forwardRef<HTMLElement, PlayerPanelProps>(function Pl
     src: string;
   } | null>(item?.media ? { itemId: item.id, src: item.media.src } : null);
   const preventMediaAction = (event: React.SyntheticEvent) => event.preventDefault();
+  const artworkSource = useArtworkSource();
   const playerArtwork = item
-    ? (item.artwork.playerSrc ?? item.artwork.src)
+    ? artworkSource(item.artwork.playerSrc ?? item.artwork.src)
     : "/assets/hero-art.svg";
+
+  const mediaSessionArtwork = item ? artworkSource(item.artwork.src) : undefined;
 
   const coordinatorRef = useRef<PlaybackCoordinator | null>(null);
   if (!coordinatorRef.current) {
@@ -278,7 +282,7 @@ export const PlayerPanel = forwardRef<HTMLElement, PlayerPanelProps>(function Pl
   };
 
   useEffect(() => {
-    if (!item?.media || !("mediaSession" in navigator)) {
+    if (!item?.media || !mediaSessionArtwork || !("mediaSession" in navigator)) {
       return;
     }
 
@@ -288,7 +292,7 @@ export const PlayerPanel = forwardRef<HTMLElement, PlayerPanelProps>(function Pl
       album: item.release.title,
       artwork: [
         {
-          src: new URL(item.artwork.src, window.location.href).href,
+          src: new URL(mediaSessionArtwork, window.location.href).href,
         },
       ],
     });
@@ -343,7 +347,7 @@ export const PlayerPanel = forwardRef<HTMLElement, PlayerPanelProps>(function Pl
         setHandler(action, null);
       }
     };
-  }, [coordinator, item, onNext, onPrevious]);
+  }, [coordinator, item, mediaSessionArtwork, onNext, onPrevious]);
 
   const mediaProps = {
     className: "protected-media",

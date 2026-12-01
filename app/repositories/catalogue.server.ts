@@ -25,6 +25,7 @@ import {
   videoAssets,
 } from "../db/schema";
 import * as schema from "../db/schema";
+import { DEFAULT_ARTWORK_PLACEHOLDER } from "../design-system/artwork-placeholder";
 import type {
   Artwork,
   CatalogueItem,
@@ -100,7 +101,7 @@ function publicAssetPath(objectKey: string): string {
 
 function artworkForRow(row: PublishedTrackRow): Artwork {
   return {
-    src: row.artworkObjectKey ? publicAssetPath(row.artworkObjectKey) : "/assets/favicon.svg",
+    src: row.artworkObjectKey ? publicAssetPath(row.artworkObjectKey) : DEFAULT_ARTWORK_PLACEHOLDER,
     alt: row.artworkAltText ?? `Artwork for ${row.releaseTitle}`,
     ...(row.artworkObjectKey && row.artworkPalette ? { palette: row.artworkPalette } : {}),
   };
@@ -845,7 +846,7 @@ export function createCatalogueRepository<TQueryResult extends PgQueryResultHKT>
         biography: artist.biography,
         href: `/artists/${artist.slug}`,
         artwork: {
-          src: artworkSrc ?? "/assets/favicon.svg",
+          src: artworkSrc ?? DEFAULT_ARTWORK_PLACEHOLDER,
           alt: artist.artworkAltText ?? `${artist.name} artwork`,
           palette: await paletteFor(artist, artworkSrc),
         },
@@ -920,7 +921,7 @@ export function createCatalogueRepository<TQueryResult extends PgQueryResultHKT>
         releaseDate: release.releaseDate?.toISOString() ?? null,
         href: `/releases/${release.slug}`,
         artwork: {
-          src: artworkSrc ?? "/assets/favicon.svg",
+          src: artworkSrc ?? DEFAULT_ARTWORK_PLACEHOLDER,
           alt: release.artworkAltText ?? `Artwork for ${release.title}`,
           palette: await paletteFor(release, artworkSrc),
         },

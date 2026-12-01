@@ -14,6 +14,8 @@ import { selectFeaturedTracks } from "~/services/featured-selection";
 import type { CatalogueLoadResult } from "~/types/catalogue";
 import type { PlayerOutletContext } from "~/types/catalogue";
 
+import { useArtworkSource } from "~/design-system/site-skin-context";
+
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = () => [
@@ -32,6 +34,7 @@ export function loader({ request }: Route.LoaderArgs) {
 }
 
 export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
+  const artworkSource = useArtworkSource();
   const player = useOutletContext<PlayerOutletContext>();
   const { catalogue } = player;
   const { collection } = listeningSelection(catalogue.items, catalogue.collections);
@@ -152,11 +155,11 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
             {...coverTiltHandlers}
             style={
               {
-                "--pixel-art-url": `url(${JSON.stringify(featured.artwork.src)})`,
+                "--pixel-art-url": `url(${JSON.stringify(artworkSource(featured.artwork.src))})`,
               } as React.CSSProperties
             }
           >
-            <Artwork artwork={featured.artwork} size={620} />
+            <Artwork artwork={featured.artwork} size={620} priority />
           </Link>
           <div className="label-feature__copy">
             <span className="label-feature__eyebrow">SUNSYN / Featured listening</span>
@@ -208,37 +211,57 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
           </div>
           {catalogue.status === "ready" && moreTracks.length ? (
             <div className="label-discovery">
-              {moreTracks.map((track) => (
-                <article className="label-discovery__card" key={track.id}>
-                  <Link
-                    className="label-discovery__art"
-                    to={`${track.release.href}#track-${track.slug}`}
-                    aria-label={`View ${track.description.title} on ${track.release.title}`}
-                  >
-                    <Artwork artwork={track.artwork} size={360} />
-                  </Link>
-                  <div className="label-discovery__details">
-                    <span className="label-discovery__kind">
-                      {track.release.title} / {track.mediaKind}
-                    </span>
-                    <h3>
-                      <Link to={`${track.release.href}#track-${track.slug}`}>
-                        {trackLabel(track.description.title).title}
+              {moreTracks.map((track) => {
+                const isPlaying = player.playingItemId === track.id;
+                return (
+                  <article className="label-discovery__card" key={track.id}>
+                    <div className="label-discovery__cover">
+                      <Link
+                        className="label-discovery__art"
+                        to={`${track.release.href}#track-${track.slug}`}
+                        aria-label={`View ${track.description.title} on ${track.release.title}`}
+                      >
+                        <Artwork artwork={track.artwork} size={360} decorative />
                       </Link>
-                    </h3>
-                    <Link className="label-discovery__artist" to={track.creator.href}>
-                      {track.creator.name}
-                    </Link>
-                    <button
-                      type="button"
-                      aria-label={`Play ${track.description.title}`}
-                      onClick={() => player.playItem(track, collection?.id)}
-                    >
-                      <ListenerIcon name="play" size={16} /> Play
-                    </button>
-                  </div>
-                </article>
-              ))}
+                      <button
+                        type="button"
+                        className="label-discovery__play"
+                        aria-label={`${isPlaying ? "Pause" : "Play"} ${track.description.title}`}
+                        data-playing={isPlaying || undefined}
+                        onClick={() => player.playItem(track, collection?.id)}
+                      >
+                        {isPlaying ? (
+                          <>
+                            <span className="label-discovery__signal" aria-hidden="true">
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                            <span className="label-discovery__pause" aria-hidden="true">
+                              <ListenerIcon name="pause" size={20} />
+                            </span>
+                          </>
+                        ) : (
+                          <ListenerIcon name="play" size={20} />
+                        )}
+                      </button>
+                    </div>
+                    <div className="label-discovery__details">
+                      <span className="label-discovery__kind">
+                        {track.release.title} / {track.mediaKind}
+                      </span>
+                      <h3>
+                        <Link to={`${track.release.href}#track-${track.slug}`}>
+                          {trackLabel(track.description.title).title}
+                        </Link>
+                      </h3>
+                      <Link className="label-discovery__artist" to={track.creator.href}>
+                        {track.creator.name}
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : catalogue.status !== "ready" ? (
             <CatalogueState state={catalogue} />

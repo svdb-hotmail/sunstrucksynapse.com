@@ -1,4 +1,5 @@
 import { SITE_URL } from "../config/brand";
+import { isArtworkPlaceholder } from "../design-system/artwork-placeholder";
 import type { CatalogueItem } from "../types/catalogue";
 
 export const SHARE_PREVIEW_SECONDS = 30;
@@ -12,6 +13,7 @@ export async function trackSharePreview(item: CatalogueItem) {
   if (
     source.origin !== SITE_URL ||
     artwork.origin !== SITE_URL ||
+    isArtworkPlaceholder(artwork.pathname) ||
     artwork.pathname.endsWith(".svg")
   ) {
     return null;

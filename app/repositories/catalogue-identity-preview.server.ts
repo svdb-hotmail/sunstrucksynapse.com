@@ -40,8 +40,8 @@ export async function createIdentityPreviewCatalogueRepository() {
     };
     const cover =
       index < 4
-        ? "/assets/albums/Ethereal Underwater Geometric Halo-2.png"
-        : "/assets/albums/Neon Space Lounge with Ringed Planet.png";
+        ? "/assets/albums/Ethereal Underwater Geometric Halo-2.webp"
+        : "/assets/albums/Neon Space Lounge with Ringed Planet.webp";
     return {
       ...item,
       creator,

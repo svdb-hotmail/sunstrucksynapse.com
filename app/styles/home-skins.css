@@ -88,8 +88,7 @@
   gap: 1.5rem;
   margin-top: 2.2rem;
 }
-.listener-shell .radio-home .label-feature__actions button,
-.listener-shell .radio-home .label-discovery__details button {
+.listener-shell .radio-home .label-feature__actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -194,16 +193,81 @@
   color: var(--skin-muted);
   font-size: 0.85rem;
 }
-.listener-shell .radio-home .label-discovery__details button {
+.listener-shell .radio-home .label-discovery__cover {
+  position: relative;
+}
+.listener-shell .radio-home .label-discovery__play {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: var(--site-radius);
+  color: #fff;
+  background: #171422e8;
+  cursor: pointer;
+}
+.listener-shell .radio-home .label-discovery__play[data-playing="true"] {
+  border-color: var(--skin-accent);
+}
+.listener-shell .radio-home .label-discovery__signal {
   display: flex;
-  margin-top: 1.2rem;
-  min-height: 42px;
-  padding: 0.5rem 0.8rem;
-  background: transparent;
-  color: var(--skin-ink);
-  border-color: var(--skin-line);
-  font-size: 0.72rem;
-  text-align: left;
+  align-items: end;
+  justify-content: center;
+  gap: 3px;
+  height: 16px;
+}
+.listener-shell .radio-home .label-discovery__signal > span {
+  width: 3px;
+  height: 9px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+.listener-shell .radio-home .label-discovery__signal > span:nth-child(2) {
+  height: 16px;
+}
+.listener-shell .radio-home .label-discovery__signal > span:nth-child(3) {
+  height: 12px;
+}
+.listener-shell .radio-home .label-discovery__pause {
+  display: none;
+}
+.listener-shell .radio-home .label-discovery__play:focus-visible .label-discovery__signal {
+  display: none;
+}
+.listener-shell .radio-home .label-discovery__play:focus-visible .label-discovery__pause {
+  display: grid;
+}
+@media (hover: hover) and (pointer: fine) {
+  .listener-shell .radio-home .label-discovery__play:hover .label-discovery__signal {
+    display: none;
+  }
+  .listener-shell .radio-home .label-discovery__play:hover .label-discovery__pause {
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .listener-shell .radio-home .label-discovery__signal > span {
+    animation: catalogue-playing-signal 760ms ease-in-out infinite alternate;
+  }
+  .listener-shell .radio-home .label-discovery__signal > span:nth-child(2) {
+    animation-delay: -320ms;
+  }
+  .listener-shell .radio-home .label-discovery__signal > span:nth-child(3) {
+    animation-delay: -150ms;
+  }
+}
+@keyframes catalogue-playing-signal {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 .listener-shell .radio-home .radio-collections {
   margin-top: 2rem;

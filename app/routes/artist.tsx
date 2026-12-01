@@ -16,6 +16,8 @@ import { artistSeo } from "~/services/seo.server";
 import { serializeJsonLd } from "~/utils/json-ld";
 import type { PlayerOutletContext, PublicRelease } from "~/types/catalogue";
 
+import { useArtworkSource } from "~/design-system/site-skin-context";
+
 import type { Route } from "./+types/artist";
 
 export async function loader({ context, params }: Route.LoaderArgs) {
@@ -55,6 +57,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 };
 
 export default function ArtistRoute({ loaderData }: Route.ComponentProps) {
+  const artworkSource = useArtworkSource();
   const player = useOutletContext<PlayerOutletContext>();
   const { artist, releases } = loaderData;
   const [treatment, setTreatment] = useState<IdentityTreatment | null>(null);
@@ -79,11 +82,15 @@ export default function ArtistRoute({ loaderData }: Route.ComponentProps) {
           {...coverTiltHandlers}
           style={
             {
-              "--pixel-art-url": `url(${JSON.stringify(artist.artwork.src)})`,
+              "--pixel-art-url": `url(${JSON.stringify(artworkSource(artist.artwork.src))})`,
             } as React.CSSProperties
           }
         >
-          <img src={artist.artwork.src} alt={artist.artwork.alt} />
+          <img
+            src={artworkSource(artist.artwork.src)}
+            alt={artist.artwork.alt}
+            fetchPriority="high"
+          />
         </div>
         <div className="identity-hero__copy">
           <span className="identity-kicker">SUNSYN artist</span>
@@ -113,7 +120,7 @@ export default function ArtistRoute({ loaderData }: Route.ComponentProps) {
           <div className="identity-release-grid">
             {releases.map((release) => (
               <Link className="identity-release-card" key={release.id} to={release.href}>
-                <img src={release.artwork.src} alt="" loading="lazy" />
+                <img src={artworkSource(release.artwork.src)} alt="" loading="lazy" />
                 <span>{release.title}</span>
               </Link>
             ))}

@@ -9,6 +9,31 @@ export interface ProductRelease {
 /** Newest first. Published entries remain here when a new version is added. */
 export const PRODUCT_RELEASES = [
   {
+    version: "0.1.2",
+    date: null,
+    title: "Play right from the cover",
+    summary:
+      "See what’s playing at a glance, enjoy lighter artwork, and find site policies more easily.",
+    groups: [
+      {
+        heading: "Listening and artwork",
+        items: [
+          "Play or pause tracks directly from their covers on Home. A small equalizer marks the track that’s playing, including when your queue advances.",
+          "Each style has its own placeholder for tracks, releases, and artists without cover art.",
+          "Brand images are smaller, and the featured cover is given priority when the page loads.",
+        ],
+      },
+      {
+        heading: "About and policies",
+        items: [
+          "The About headline leaves more room for the record and has looser lettering in Underground.",
+          "Switch between Privacy, Terms of Use, and Takedown using tabs. The takedown page has a shorter checklist and a direct email link.",
+          "Find the Kobold Technologies umbrella site from About.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.1",
     date: null,
     title: "A little more character",

@@ -1,9 +1,10 @@
 import { Link, useOutletContext } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 
 import { AboutDisc } from "~/components/AboutDisc";
 import { ContactDialog } from "~/components/ContactDialog";
 import { Offerings } from "~/components/Offerings";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/config/brand";
+import { PARENT_SITE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/config/brand";
 import { offerings } from "~/data/site";
 import type { PlayerOutletContext } from "~/types/catalogue";
 
@@ -86,6 +87,30 @@ export default function AboutRoute() {
         </div>
       </section>
       <ContactDialog />
+      <footer className="about-parent">
+        <a
+          href={PARENT_SITE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Kobold Technologies (opens in a new tab)"
+        >
+          <img
+            src="/assets/brand/kobold/kobold-icon-64.png"
+            alt=""
+            width={36}
+            height={36}
+            loading="lazy"
+          />
+          <span>
+            <span className="about-parent__caption">SunSyn Radio is part of</span>
+            <strong>Kobold Technologies</strong>
+          </span>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+        <Link className="about-parent__terms" to="/terms">
+          Terms of Use
+        </Link>
+      </footer>
     </article>
   );
 }
