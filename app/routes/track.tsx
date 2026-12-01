@@ -1,6 +1,10 @@
 import { Link, useOutletContext } from "react-router";
 
 import { ShareButton } from "~/components/ShareButton";
+import { CoverPlayButton } from "~/components/CoverPlayButton";
+import { MediaFormatIcon } from "~/components/MediaFormatIcon";
+import { Artwork } from "~/design-system/Artwork";
+import { ListenerIcon } from "~/design-system/ListenerIcon";
 import { SITE_NAME, SITE_URL } from "~/config/brand";
 import { cloudflareContext } from "~/config/cloudflare-context.server";
 import {
@@ -67,6 +71,8 @@ export default function TrackRoute({ loaderData }: Route.ComponentProps) {
   const artworkSource = useArtworkSource();
   const player = useOutletContext<PlayerOutletContext>();
   const { item, release } = loaderData.track;
+  const isPlaying = player.playingItemId === item.id;
+  const isQueued = player.queuedItemIds?.includes(item.id) ?? false;
 
   return (
     <article className="entity-page track-page">
@@ -74,44 +80,46 @@ export default function TrackRoute({ loaderData }: Route.ComponentProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(loaderData.seo.jsonLd) }}
       />
-      <p className="eyebrow">Track</p>
-      <div className="entity-hero">
-        <img
-          src={artworkSource(item.artwork.src)}
-          alt={item.artwork.alt}
-          width="96"
-          height="96"
-          decoding="async"
-        />
-        <div>
-          <h1>{item.description.title}</h1>
-          <p>
+      <div className="track-page__hero">
+        <div className="track-page__cover cover-with-play">
+          <Artwork artwork={item.artwork} size={520} priority />
+          <button
+            className="cover-queue"
+            type="button"
+            aria-label={isQueued ? "Already in queue" : "Add to queue"}
+            onClick={() => player.queueItem(item)}
+            disabled={!item.media || isQueued}
+          >
+            <ListenerIcon name="plus" />
+          </button>
+          <CoverPlayButton
+            title="track"
+            isPlaying={isPlaying}
+            onClick={() => player.playItem(item)}
+            disabled={!item.media}
+          />
+        </div>
+        <div className="track-page__details">
+          <h1 className="track-page__title">{item.description.title}</h1>
+          <p className="track-page__artist">
             <Link to={item.creator.href}>{item.creator.name}</Link>
-            {" · "}
-            <Link to={item.release.href}>{item.release.title}</Link>
           </p>
-          <div className="entity-actions">
-            <button type="button" onClick={() => player.playItem(item)} disabled={!item.media}>
-              {item.media
-                ? player.playingItemId === item.id
-                  ? "Pause track"
-                  : "Play track"
-                : "Media unavailable"}
-            </button>
-            <button type="button" onClick={() => player.queueItem(item)} disabled={!item.media}>
-              Add to queue
-            </button>
+          <p className="track-page__album">
+            <Link to={item.release.href}>{item.release.title}</Link>
+            <MediaFormatIcon kind={item.mediaKind} />
+          </p>
+          <div className="track-page__links">
             <ShareButton
               title={item.description.title}
               url={loaderData.canonicalUrl}
               trackId={item.id}
             />
+            {loaderData.track.reviewedDisclosureHref ? (
+              <Link className="track-page__link" to={loaderData.track.reviewedDisclosureHref}>
+                Reviewed disclosure
+              </Link>
+            ) : null}
           </div>
-          {loaderData.track.reviewedDisclosureHref ? (
-            <p>
-              <Link to={loaderData.track.reviewedDisclosureHref}>Reviewed disclosure</Link>
-            </p>
-          ) : null}
         </div>
       </div>
       {release.tracks.length > 1 ? (
@@ -136,7 +144,9 @@ export default function TrackRoute({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
       ) : null}
-      <Link to="/">Back to catalogue</Link>
+      <Link className="track-page__back track-page__link" to="/">
+        Back to catalogue
+      </Link>
     </article>
   );
 }

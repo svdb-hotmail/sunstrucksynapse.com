@@ -512,7 +512,8 @@
   letter-spacing: -0.025em;
 }
 [data-skin="underground"] .listener-shell .label-discovery__details h3,
-[data-skin="underground"] .listener-shell .explore-grid .explore-card .media-card-title {
+[data-skin="underground"] .listener-shell .explore-grid .explore-card .media-card-title,
+[data-skin="underground"] .listener-shell .entity-page.track-page .track-page__title {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 600;
 }
