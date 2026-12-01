@@ -190,9 +190,11 @@ function runSnow(canvas: HTMLCanvasElement, page: HTMLElement, context: CanvasRe
     for (const key of deposits.keys()) {
       if (!currentKeys.has(key)) deposits.delete(key);
     }
-    masks = Array.from(page.querySelectorAll("[data-snow-shield]"), (element) =>
-      element.getBoundingClientRect(),
-    );
+    masks = Array.from(page.querySelectorAll("[data-snow-shield]"))
+      // Content inside a closed details panel can still report a nonempty rectangle.
+      .filter((element) => !element.closest("details:not([open])"))
+      .map((element) => element.getBoundingClientRect())
+      .filter((rect) => rect.width > 0 && rect.height > 0);
     const count = Math.max(24, Math.min(120, Math.round((view.width * height) / 8500)));
     flakes = flakes.slice(0, count);
     while (flakes.length < count) flakes.push(makeFlake(view, Math.max(0, view.bottom - view.top)));
