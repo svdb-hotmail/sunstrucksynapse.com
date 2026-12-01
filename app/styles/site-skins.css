@@ -1,5 +1,7 @@
 /* Visitor skin applies to the public listener shell. Light/dark remains independent. */
 [data-skin="editorial"] .listener-shell {
+  --brand-about-art: url("/assets/brand/editorial/about-disc.png");
+  --brand-station-icon: url("/assets/brand/editorial/station-icon-128.png");
   --site-page: #eee7d9;
   --site-panel: #f7f0e4;
   --site-card: #fffaf1;
@@ -22,6 +24,8 @@
   --site-button-ink: #251d19;
 }
 [data-skin="underground"] .listener-shell {
+  --brand-about-art: url("/assets/brand/underground/about-disc.png");
+  --brand-station-icon: url("/assets/brand/underground/station-icon-128.png");
   --site-page: #ebe5d8;
   --site-panel: #f5f0e5;
   --site-card: #fffaf0;
@@ -44,6 +48,8 @@
   --site-button-ink: #151413;
 }
 [data-skin="synth"] .listener-shell {
+  --brand-about-art: url("/assets/brand/synth/about-disc.png");
+  --brand-station-icon: url("/assets/brand/synth/station-icon-128.png");
   --site-page: #eae7fa;
   --site-panel: #f5f2ff;
   --site-card: #fffaff;
@@ -295,5 +301,62 @@
   }
   [data-skin] .listener-shell .mobile-about-link[aria-current="page"] {
     color: var(--site-accent);
+  }
+}
+
+[data-skin="pixel"] .listener-shell {
+  --brand-about-art: url("/assets/brand/pixel/about-disc.png");
+  --brand-station-icon: url("/assets/brand/pixel/station-icon-128.png");
+}
+
+[data-skin] .listener-shell .about-page .about-disc {
+  background: var(--brand-about-art) center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+[data-skin] .listener-shell .about-page .about-disc::before,
+[data-skin] .listener-shell .about-page .about-disc span {
+  display: none;
+}
+[data-skin] .listener-shell .site-logo .station-mark {
+  background: var(--brand-station-icon) center / contain no-repeat;
+  box-shadow: none;
+}
+[data-skin] .listener-shell .site-logo .station-mark svg {
+  display: none;
+}
+
+@property --about-disc-idle-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes about-disc-playback {
+  to {
+    --about-disc-idle-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin] .listener-shell .about-page .about-disc {
+    cursor: grab;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    rotate: calc(var(--about-disc-spin, 0deg) + var(--about-disc-idle-angle, 0deg));
+    animation: about-disc-playback 48s linear infinite paused;
+    transition: transform 850ms ease-in-out;
+  }
+  [data-skin] .listener-shell .about-page .about-disc[data-playing="true"]:not([data-spinning]) {
+    animation-play-state: running;
+  }
+  [data-skin] .listener-shell .about-page .about-disc:active {
+    cursor: grabbing;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-skin] .listener-shell .about-page .about-disc:hover {
+    transform: rotate(9deg);
   }
 }

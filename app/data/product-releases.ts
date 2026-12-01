@@ -9,6 +9,29 @@ export interface ProductRelease {
 /** Newest first. Published entries remain here when a new version is added. */
 export const PRODUCT_RELEASES = [
   {
+    version: "0.1.1",
+    date: null,
+    title: "A little more character",
+    summary: "New artwork for every style, more responsive cover art, and a simpler About page.",
+    groups: [
+      {
+        heading: "Artwork and browsing",
+        items: [
+          "Each style has its own record illustration on About and dragon icon in the header and browser tab.",
+          "Drag the About record to spin it. It coasts to a stop, drifts back, and turns slowly while music plays.",
+          "Move your mouse over the large cover on Home, artist, and release pages to give it a slight tilt and glow. The effect respects your reduced motion setting.",
+          "Featured artwork in Explore fills its card frame, and the selection ring wraps around the outside.",
+        ],
+      },
+      {
+        heading: "About SunSyn",
+        items: [
+          "The About page has a shorter introduction, a simpler contact section, and an FAQ that explains how SunSyn scouts for artists.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.0",
     date: null,
     title: "A clearer view of what’s new",
