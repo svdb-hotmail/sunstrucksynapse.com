@@ -1,4 +1,78 @@
 /* Constrained, manually reviewed visual identities. Platform chrome and player stay shared. */
+.listener-shell .track-page__hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(12rem, 38vw, 32rem)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+  background: var(--site-panel);
+}
+.listener-shell .track-page__cover > .artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--site-radius);
+}
+.listener-shell .track-page__cover > button:disabled {
+  opacity: 0.45;
+}
+.listener-shell .track-page__details {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.listener-shell .entity-page.track-page .track-page__title {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.08;
+}
+[data-skin="underground"] .listener-shell .track-page__title {
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.listener-shell .track-page__artist a {
+  color: var(--site-ink);
+}
+.listener-shell .track-page__album {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--site-accent);
+}
+.listener-shell .track-page__album a,
+.listener-shell .track-page__link {
+  color: var(--site-accent);
+}
+.listener-shell .track-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+}
+.listener-shell .track-page__links .share-control button {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--site-accent);
+}
+.listener-shell .track-page__back {
+  display: inline-block;
+  margin-top: 1rem;
+}
+@media (max-width: 600px) {
+  .listener-shell .track-page__hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .listener-shell .track-page__cover {
+    width: 100%;
+    max-width: 28rem;
+  }
+}
 .listener-shell .track-page .track-release {
   margin: clamp(2rem, 4vw, 3rem) 0;
 }
