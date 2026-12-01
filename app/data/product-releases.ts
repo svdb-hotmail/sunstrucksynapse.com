@@ -9,6 +9,29 @@ export interface ProductRelease {
 /** Newest first. Published entries remain here when a new version is added. */
 export const PRODUCT_RELEASES = [
   {
+    version: "0.1.3",
+    date: null,
+    title: "More ways to play from the cover",
+    summary: "Play and queue tracks from more covers, and watch snow settle while you browse.",
+    groups: [
+      {
+        heading: "Listening and browsing",
+        items: [
+          "Play, pause, or add a track to the queue directly from large covers in Explore and on individual track pages.",
+          "Drag a queued track onto the current track to play it immediately.",
+          "Choose Next feature on Home to see a different cover transition in each style.",
+        ],
+      },
+      {
+        heading: "Seasonal details and styles",
+        items: [
+          "In December and January, snow settles on Home and Explore covers. Tap or click just above a cover to scatter it. Snow respects your Reduce Motion setting.",
+          "Each style has its own browser tab icon, and the queue panel follows the selected colors.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.2",
     date: null,
     title: "Play right from the cover",
