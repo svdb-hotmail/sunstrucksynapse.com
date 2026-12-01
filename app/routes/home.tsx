@@ -2,6 +2,9 @@ import { data, Link, useOutletContext } from "react-router";
 import { coverTiltHandlers } from "~/design-system/cover-tilt";
 import { useEffect, useRef, useState } from "react";
 
+import { AlbumSnow, SnowClearButton, useWinterSnowSeason } from "~/components/AlbumSnow";
+import { CoverPlayButton } from "~/components/CoverPlayButton";
+import { MediaFormatIcon } from "~/components/MediaFormatIcon";
 import { ListenerIcon } from "~/design-system/ListenerIcon";
 import { trackLabel } from "~/design-system/track-label";
 import { Artwork } from "~/design-system/Artwork";
@@ -11,8 +14,11 @@ import { listeningSelection } from "~/services/listening";
 import { identityStyle } from "~/design-system/visual-identity";
 import { featuredSession } from "~/services/featured-session.server";
 import { selectFeaturedTracks } from "~/services/featured-selection";
-import type { CatalogueLoadResult } from "~/types/catalogue";
-import type { PlayerOutletContext } from "~/types/catalogue";
+import type {
+  Artwork as ArtworkValue,
+  CatalogueLoadResult,
+  PlayerOutletContext,
+} from "~/types/catalogue";
 
 import { useArtworkSource } from "~/design-system/site-skin-context";
 
@@ -33,8 +39,30 @@ export function loader({ request }: Route.LoaderArgs) {
   return data({ featuredSeed: session.seed }, { headers: session.headers });
 }
 
+async function prepareFeatureArtwork(source: string) {
+  const image = new Image();
+  image.src = source;
+  let timeout: number | undefined;
+  const ready = await Promise.race([
+    image.decode().then(
+      () => true,
+      () => false,
+    ),
+    new Promise<false>((resolve) => {
+      timeout = window.setTimeout(() => resolve(false), 450);
+    }),
+  ]);
+  window.clearTimeout(timeout);
+  return ready;
+}
+
+function chooseNextFeatureIndex(current: number, count: number) {
+  return (current + 1 + Math.floor(Math.random() * (count - 1))) % count;
+}
+
 export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
   const artworkSource = useArtworkSource();
+  const winterSnow = useWinterSnowSeason();
   const player = useOutletContext<PlayerOutletContext>();
   const { catalogue } = player;
   const { collection } = listeningSelection(catalogue.items, catalogue.collections);
@@ -43,13 +71,15 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
     loaderData?.featuredSeed ?? "preview",
   );
   const [featuredIndex, setFeaturedIndex] = useState(0);
-  const [advanceCount, setAdvanceCount] = useState(0);
-  const featureRef = useRef<HTMLElement>(null);
+  const [featureSwap, setFeatureSwap] = useState<{ incomingId: string; outgoing: ArtworkValue }>();
+  const nextFeatureRequest = useRef(0);
   const featureTitleRef = useRef<HTMLHeadingElement>(null);
   const featured = featuredTracks.length
     ? featuredTracks[featuredIndex % featuredTracks.length]
     : undefined;
   const featuredPalette = featured?.artwork.palette;
+  const outgoingArtwork =
+    featureSwap && featureSwap.incomingId === featured?.id ? featureSwap.outgoing : undefined;
   useEffect(() => {
     const title = featureTitleRef.current;
     if (!title) return;
@@ -90,42 +120,27 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
     return () => observer.disconnect();
   }, [featured?.release.title]);
   useEffect(() => {
-    if (
-      !advanceCount ||
-      !featureRef.current ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const skin = document.documentElement.dataset.skin;
-    const frames: Keyframe[] =
-      skin === "underground"
-        ? [
-            { clipPath: "inset(0 100% 0 0)", opacity: 0.5 },
-            { clipPath: "inset(0 0 0 0)", opacity: 1 },
-          ]
-        : skin === "synth"
-          ? [
-              { opacity: 0, transform: "scale(0.96)" },
-              { opacity: 1, transform: "scale(1)" },
-            ]
-          : [
-              { opacity: 0, transform: "translateY(14px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ];
-    const animation = featureRef.current.animate(frames, {
-      duration: 400,
-      easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
-    });
-    return () => animation.cancel();
-  }, [advanceCount]);
-  const showNextFeatured = () => {
-    if (featuredTracks.length < 2) return;
-    setFeaturedIndex(
-      (index) =>
-        (index + 1 + Math.floor(Math.random() * (featuredTracks.length - 1))) %
-        featuredTracks.length,
-    );
-    setAdvanceCount((count) => count + 1);
+    if (!featureSwap) return;
+    const timeout = window.setTimeout(() => {
+      setFeatureSwap((current) => (current === featureSwap ? undefined : current));
+    }, 450);
+    return () => window.clearTimeout(timeout);
+  }, [featureSwap]);
+
+  const showNextFeatured = async () => {
+    if (!featured || featuredTracks.length < 2) return;
+    const request = ++nextFeatureRequest.current;
+    const nextIndex = chooseNextFeatureIndex(featuredIndex, featuredTracks.length);
+    const next = featuredTracks[nextIndex];
+    const nextSource = artworkSource(next.artwork.src);
+    const animate =
+      nextSource !== artworkSource(featured.artwork.src) &&
+      window.matchMedia("(prefers-reduced-motion: no-preference)").matches &&
+      (await prepareFeatureArtwork(nextSource));
+    if (request !== nextFeatureRequest.current) return;
+
+    setFeatureSwap(animate ? { incomingId: next.id, outgoing: featured.artwork } : undefined);
+    setFeaturedIndex(nextIndex);
   };
   const playable = catalogue.items.filter((item) => item.media && item.id !== featured?.id);
   const distinctReleases = playable.filter(
@@ -137,10 +152,10 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
     ...playable.filter((item) => !distinctReleases.some((release) => release.id === item.id)),
   ].slice(0, 3);
   return (
-    <div className="radio-home">
+    <div className="radio-home" data-winter-snow={winterSnow || undefined}>
+      {winterSnow && <AlbumSnow />}
       {featured ? (
         <section
-          ref={featureRef}
           className="label-feature"
           aria-labelledby="feature-title"
           data-identity
@@ -148,20 +163,45 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
           data-playing={Boolean(player.playingItemId) || undefined}
           style={identityStyle(featured.release.slug, featuredPalette)}
         >
-          <Link
-            className="label-feature__art cover-tilt"
-            to={featured.release.href}
-            aria-label={`View ${featured.release.title}`}
-            {...coverTiltHandlers}
-            style={
-              {
-                "--pixel-art-url": `url(${JSON.stringify(artworkSource(featured.artwork.src))})`,
-              } as React.CSSProperties
-            }
+          <div
+            className="label-feature__art-slot"
+            data-snow-surface={`featured-${featured.release.id}`}
           >
-            <Artwork artwork={featured.artwork} size={620} priority />
-          </Link>
-          <div className="label-feature__copy">
+            <Link
+              className="label-feature__art cover-tilt"
+              to={featured.release.href}
+              aria-label={`View ${featured.release.title}`}
+              {...coverTiltHandlers}
+              style={
+                {
+                  "--pixel-art-url": `url(${JSON.stringify(artworkSource(featured.artwork.src))})`,
+                } as React.CSSProperties
+              }
+            >
+              <div
+                className="label-feature__covers"
+                data-swapping={Boolean(outgoingArtwork) || undefined}
+              >
+                <Artwork key={featured.id} artwork={featured.artwork} size={620} priority />
+                {outgoingArtwork && (
+                  <div
+                    key={`outgoing-${featured.id}`}
+                    className="label-feature__outgoing"
+                    aria-hidden="true"
+                  >
+                    <Artwork artwork={outgoingArtwork} size={620} priority decorative />
+                  </div>
+                )}
+              </div>
+            </Link>
+            {winterSnow && (
+              <SnowClearButton
+                surface={`featured-${featured.release.id}`}
+                title={featured.release.title}
+              />
+            )}
+          </div>
+          <div className="label-feature__copy" data-snow-shield>
             <span className="label-feature__eyebrow">SUNSYN / Featured listening</span>
             <h1 id="feature-title" ref={featureTitleRef}>
               {featured.release.title}
@@ -181,13 +221,8 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
                 Explore release <ListenerIcon name="arrow" size={16} />
               </Link>
               {featuredTracks.length > 1 ? (
-                <button
-                  className="label-feature__another"
-                  type="button"
-                  onClick={showNextFeatured}
-                  aria-label="Next featured song"
-                >
-                  Next <ListenerIcon name="arrow" size={16} />
+                <button className="label-feature__another" type="button" onClick={showNextFeatured}>
+                  Next feature <ListenerIcon name="arrow" size={16} />
                 </button>
               ) : null}
             </div>
@@ -198,7 +233,7 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
       )}
       <div className="content-layout">
         <section id="catalogue" className="track-section" aria-labelledby="radio-tracks-title">
-          <div className="section-heading">
+          <div className="section-heading" data-snow-shield>
             <div>
               <span className="section-label">From the catalogue</span>
               <h2 id="radio-tracks-title" className="brand-display">
@@ -214,52 +249,45 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
               {moreTracks.map((track) => {
                 const isPlaying = player.playingItemId === track.id;
                 return (
-                  <article className="label-discovery__card" key={track.id}>
-                    <div className="label-discovery__cover">
-                      <Link
-                        className="label-discovery__art"
-                        to={`${track.release.href}#track-${track.slug}`}
-                        aria-label={`View ${track.description.title} on ${track.release.title}`}
-                      >
-                        <Artwork artwork={track.artwork} size={360} decorative />
-                      </Link>
-                      <button
-                        type="button"
-                        className="label-discovery__play"
-                        aria-label={`${isPlaying ? "Pause" : "Play"} ${track.description.title}`}
-                        data-playing={isPlaying || undefined}
-                        onClick={() => player.playItem(track, collection?.id)}
-                      >
-                        {isPlaying ? (
-                          <>
-                            <span className="label-discovery__signal" aria-hidden="true">
-                              <span />
-                              <span />
-                              <span />
-                            </span>
-                            <span className="label-discovery__pause" aria-hidden="true">
-                              <ListenerIcon name="pause" size={20} />
-                            </span>
-                          </>
-                        ) : (
-                          <ListenerIcon name="play" size={20} />
-                        )}
-                      </button>
-                    </div>
-                    <div className="label-discovery__details">
-                      <span className="label-discovery__kind">
-                        {track.release.title} / {track.mediaKind}
-                      </span>
-                      <h3>
-                        <Link to={`${track.release.href}#track-${track.slug}`}>
-                          {trackLabel(track.description.title).title}
+                  <div
+                    className="label-discovery__slot"
+                    key={track.id}
+                    data-snow-surface={track.id}
+                  >
+                    {winterSnow && (
+                      <SnowClearButton surface={track.id} title={track.release.title} />
+                    )}
+                    <article className="label-discovery__card">
+                      <div className="cover-with-play">
+                        <Link
+                          className="label-discovery__art"
+                          to={`${track.release.href}#track-${track.slug}`}
+                          aria-label={`View ${track.description.title} on ${track.release.title}`}
+                        >
+                          <Artwork artwork={track.artwork} size={360} decorative />
                         </Link>
-                      </h3>
-                      <Link className="label-discovery__artist" to={track.creator.href}>
-                        {track.creator.name}
-                      </Link>
-                    </div>
-                  </article>
+                        <CoverPlayButton
+                          title={track.description.title}
+                          isPlaying={isPlaying}
+                          onClick={() => player.playItem(track, collection?.id)}
+                        />
+                      </div>
+                      <div className="label-discovery__details">
+                        <span className="label-discovery__kind">
+                          <span>{track.release.title}</span>
+                          <MediaFormatIcon kind={track.mediaKind} />
+                        </span>
+                        <h3>
+                          <Link to={`${track.release.href}#track-${track.slug}`}>
+                            {trackLabel(track.description.title).title}
+                          </Link>
+                        </h3>
+                        <Link className="label-discovery__artist" to={track.creator.href}>
+                          {track.creator.name}
+                        </Link>
+                      </div>
+                    </article>
+                  </div>
                 );
               })}
             </div>
@@ -267,7 +295,7 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
             <CatalogueState state={catalogue} />
           ) : null}
           {!collection && catalogue.collections.length ? (
-            <div className="radio-collections">
+            <div className="radio-collections" data-snow-shield>
               {catalogue.collections.map((entry) => (
                 <Link
                   key={entry.id}
@@ -293,7 +321,7 @@ export function CatalogueState({ state }: { state: CatalogueLoadResult }) {
   const copy = catalogueStateCopy(state);
 
   return (
-    <section className="catalogue-state" aria-live="polite">
+    <section className="catalogue-state" data-snow-shield aria-live="polite">
       <p className="eyebrow">Catalogue</p>
       <h2>{copy.heading}</h2>
       <p>{copy.message}</p>

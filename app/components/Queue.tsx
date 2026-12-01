@@ -8,6 +8,7 @@ interface QueueProps {
   onRemove: (itemId: string) => void;
   onMove?: (itemId: string, direction: -1 | 1) => void;
   onReorder?: (itemId: string, targetItemId: string) => void;
+  onPlayNow?: (itemId: string) => void;
   currentEntry?: QueueEntry | null;
   isPlaying?: boolean;
 }
@@ -18,6 +19,7 @@ export function Queue({
   onRemove,
   onMove,
   onReorder,
+  onPlayNow,
   currentEntry,
   isPlaying,
 }: QueueProps) {
@@ -27,11 +29,13 @@ export function Queue({
     startY: number;
     deltaY: number;
     targetId: string | null;
+    overCurrent: boolean;
   } | null>(null);
   const [dragVisual, setDragVisual] = useState<{
     id: string;
     deltaY: number;
     targetId: string | null;
+    overCurrent: boolean;
   } | null>(null);
   const rows = currentEntry ? [currentEntry, ...entries] : entries;
   return (
@@ -57,7 +61,10 @@ export function Queue({
                 data-current={isCurrent || undefined}
                 data-queue-id={isCurrent ? undefined : entry.itemId}
                 data-dragging={dragVisual?.id === entry.itemId || undefined}
-                data-drop-target={dragVisual?.targetId === entry.itemId || undefined}
+                data-drop-target={
+                  (isCurrent ? dragVisual?.overCurrent : dragVisual?.targetId === entry.itemId) ||
+                  undefined
+                }
                 style={
                   dragVisual?.id === entry.itemId
                     ? { transform: `translateY(${dragVisual.deltaY}px)` }
@@ -70,21 +77,33 @@ export function Queue({
                     <button
                       type="button"
                       className="queue-drag"
-                      aria-label={`Drag ${entry.title} to reorder; use arrow keys to move it`}
+                      aria-label={`Drag ${entry.title} to reorder; use arrow keys to move it${currentEntry && onPlayNow ? ", or press Enter to play now" : ""}`}
                       onPointerDown={(event) => {
                         dragging.current = {
                           id: entry.itemId,
                           startY: event.clientY,
                           deltaY: 0,
                           targetId: null,
+                          overCurrent: false,
                         };
-                        setDragVisual({ id: entry.itemId, deltaY: 0, targetId: null });
+                        setDragVisual(dragging.current);
                         event.currentTarget.setPointerCapture(event.pointerId);
                       }}
                       onPointerMove={(event) => {
                         const drag = dragging.current;
                         if (drag?.id !== entry.itemId) return;
                         const deltaY = event.clientY - drag.startY;
+                        const currentRow =
+                          onPlayNow && listRef.current?.querySelector('li[data-current="true"]');
+                        const bounds = currentRow ? currentRow.getBoundingClientRect() : null;
+                        const overCurrent = Boolean(
+                          bounds &&
+                            Math.abs(deltaY) > 8 &&
+                            event.clientX >= bounds.left &&
+                            event.clientX <= bounds.right &&
+                            event.clientY >= bounds.top &&
+                            event.clientY <= bounds.bottom,
+                        );
                         const candidates = Array.from(
                           listRef.current?.querySelectorAll<HTMLElement>("li[data-queue-id]") ?? [],
                         ).filter(
@@ -106,15 +125,18 @@ export function Queue({
                             : best;
                         }, null);
                         const targetId =
-                          Math.abs(deltaY) > 8 ? (closest?.dataset.queueId ?? null) : null;
-                        dragging.current = { ...drag, deltaY, targetId };
-                        setDragVisual({ id: entry.itemId, deltaY, targetId });
+                          !overCurrent && Math.abs(deltaY) > 8
+                            ? (closest?.dataset.queueId ?? null)
+                            : null;
+                        dragging.current = { ...drag, deltaY, targetId, overCurrent };
+                        setDragVisual(dragging.current);
                       }}
                       onPointerUp={() => {
                         const drag = dragging.current;
                         dragging.current = null;
                         setDragVisual(null);
-                        if (drag?.targetId) onReorder?.(entry.itemId, drag.targetId);
+                        if (drag?.overCurrent) onPlayNow?.(entry.itemId);
+                        else if (drag?.targetId) onReorder?.(entry.itemId, drag.targetId);
                       }}
                       onPointerCancel={() => {
                         dragging.current = null;
@@ -124,6 +146,14 @@ export function Queue({
                         if (event.key === "ArrowUp" || event.key === "ArrowDown") {
                           event.preventDefault();
                           onMove(entry.itemId, event.key === "ArrowUp" ? -1 : 1);
+                        }
+                        if (
+                          currentEntry &&
+                          onPlayNow &&
+                          (event.key === "Enter" || event.key === " ")
+                        ) {
+                          event.preventDefault();
+                          if (!event.repeat) onPlayNow(entry.itemId);
                         }
                       }}
                     >
@@ -135,7 +165,11 @@ export function Queue({
                   <div className="queue-track-info">
                     {isCurrent ? (
                       <span className="queue-playing-label">
-                        {isPlaying ? "Now playing" : "Paused"}
+                        {dragVisual?.overCurrent
+                          ? "Drop to play now"
+                          : isPlaying
+                            ? "Now playing"
+                            : "Paused"}
                       </span>
                     ) : null}
                     <strong>{entry.title}</strong>

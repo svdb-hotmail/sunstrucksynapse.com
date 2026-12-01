@@ -356,10 +356,10 @@ body[data-queue-sidebar="true"] .listener-shell {
   z-index: 3;
   border-radius: 10px;
   background: var(--color-surface-panel);
-  box-shadow: 0 10px 24px color-mix(in srgb, #241338 24%, transparent);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-content-primary) 24%, transparent);
   opacity: 0.95;
 }
 .queue-pullout .queue li[data-drop-target="true"] {
-  box-shadow: inset 0 3px #b77ad2;
-  background: color-mix(in srgb, #edc9f5 16%, var(--color-surface-panel));
+  box-shadow: inset 0 3px var(--color-accent-violet);
+  background: color-mix(in srgb, var(--color-accent-violet) 16%, var(--color-surface-panel));
 }

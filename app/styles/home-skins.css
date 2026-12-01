@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/assets/fonts/barlow-condensed/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
 /* Development directions share the same catalogue, player, and homepage markup. */
 .listener-shell .radio-home {
   --skin-paper: #eee7d9;
@@ -49,6 +56,98 @@
   background: #241e24;
   border-radius: var(--skin-radius);
   box-shadow: 20px 20px 0 var(--skin-line);
+}
+.label-feature__covers {
+  position: relative;
+  z-index: 1;
+}
+.label-feature__outgoing {
+  display: none;
+}
+[data-skin="editorial"] .listener-shell .radio-home .label-feature__covers {
+  box-shadow: 20px 20px 0 var(--skin-line);
+}
+[data-skin="editorial"] .listener-shell .radio-home .label-feature__covers .artwork,
+.listener-shell .radio-home .label-feature__art .label-feature__outgoing .artwork {
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .label-feature__outgoing {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  [data-skin="pixel"] .label-feature__outgoing {
+    animation: feature-pixel-wipe 320ms steps(8, end) both;
+  }
+
+  [data-skin="synth"] .label-feature__outgoing {
+    animation: feature-synth-crossfade 360ms ease-in-out both;
+  }
+
+  [data-skin="editorial"] .label-feature__covers[data-swapping],
+  [data-skin="underground"] .label-feature__covers[data-swapping] {
+    overflow: hidden;
+  }
+
+  [data-skin="editorial"] .label-feature__outgoing {
+    z-index: 0;
+    animation: feature-sleeve-out 340ms cubic-bezier(0.25, 0.7, 0.2, 1) both;
+  }
+
+  [data-skin="editorial"] .label-feature__covers[data-swapping] > .artwork {
+    position: relative;
+    z-index: 1;
+    animation: feature-sleeve-in 340ms cubic-bezier(0.25, 0.7, 0.2, 1) both;
+  }
+
+  [data-skin="underground"] .label-feature__outgoing {
+    display: none;
+  }
+
+  [data-skin="underground"] .label-feature__covers[data-swapping] > .artwork {
+    animation: feature-underground-snap 120ms steps(2, end) both;
+  }
+}
+@keyframes feature-pixel-wipe {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes feature-synth-crossfade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes feature-sleeve-out {
+  to {
+    transform: translateX(-22%);
+  }
+}
+@keyframes feature-sleeve-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes feature-underground-snap {
+  from {
+    transform: translateX(-6px) scale(1.06);
+  }
+  to {
+    transform: translateX(0) scale(1);
+  }
 }
 .listener-shell .radio-home .label-feature__copy {
   min-width: 0;
@@ -153,6 +252,40 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2rem);
 }
+.label-feature__art-slot,
+.label-discovery__slot {
+  position: relative;
+  min-width: 0;
+}
+.label-discovery__slot {
+  display: grid;
+}
+.listener-shell [data-winter-snow] {
+  isolation: isolate;
+}
+.page-snow {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.listener-shell [data-winter-snow] .snow-clear {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 100%;
+  height: 1rem;
+  min-height: 0;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.listener-shell [data-winter-snow] .snow-clear:focus-visible {
+  outline-offset: -2px;
+}
+
 .listener-shell .radio-home .label-discovery__card {
   min-width: 0;
 }
@@ -177,7 +310,17 @@
   padding: 1.1rem 0 0;
 }
 .listener-shell .radio-home .label-discovery__kind {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.62rem;
+}
+.listener-shell .media-format-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  vertical-align: middle;
+  color: var(--skin-accent, var(--site-accent));
 }
 .listener-shell .radio-home .label-discovery__details h3 {
   margin: 0.55rem 0 0.2rem;
@@ -190,15 +333,16 @@
 }
 .listener-shell .radio-home .label-discovery__artist {
   display: inline-block;
-  color: var(--skin-muted);
+  color: var(--skin-accent);
   font-size: 0.85rem;
 }
-.listener-shell .radio-home .label-discovery__cover {
+.listener-shell .cover-with-play {
   position: relative;
 }
-.listener-shell .radio-home .label-discovery__play {
+.listener-shell .cover-with-play > :is(.cover-play, .cover-queue) {
   position: absolute;
-  inset: auto 0.75rem 0.75rem auto;
+  z-index: 2;
+  bottom: 0.75rem;
   display: grid;
   place-items: center;
   width: 44px;
@@ -207,57 +351,72 @@
   border: 1px solid #ffffff80;
   border-radius: var(--site-radius);
   color: #fff;
-  background: #171422e8;
+  background: rgb(23 20 34 / 0.28);
   cursor: pointer;
 }
-.listener-shell .radio-home .label-discovery__play[data-playing="true"] {
-  border-color: var(--skin-accent);
+.listener-shell .cover-play {
+  right: 0.75rem;
 }
-.listener-shell .radio-home .label-discovery__signal {
+.listener-shell .cover-queue {
+  left: 0.75rem;
+}
+.listener-shell .cover-with-play > :is(.cover-play, .cover-queue) > * {
+  filter: drop-shadow(0 1px 2px #000);
+}
+.listener-shell .cover-play[data-playing="true"] {
+  border-color: var(--skin-accent, var(--site-accent));
+}
+.listener-shell .cover-play__signal {
   display: flex;
   align-items: end;
   justify-content: center;
   gap: 3px;
   height: 16px;
 }
-.listener-shell .radio-home .label-discovery__signal > span {
+.listener-shell .cover-play__signal > span {
   width: 3px;
   height: 9px;
   border-radius: 1px;
   background: currentColor;
   transform-origin: bottom;
 }
-.listener-shell .radio-home .label-discovery__signal > span:nth-child(2) {
+.listener-shell .cover-play__signal > span:nth-child(2) {
   height: 16px;
 }
-.listener-shell .radio-home .label-discovery__signal > span:nth-child(3) {
+.listener-shell .cover-play__signal > span:nth-child(3) {
   height: 12px;
 }
-.listener-shell .radio-home .label-discovery__pause {
+.listener-shell .cover-play__pause {
   display: none;
 }
-.listener-shell .radio-home .label-discovery__play:focus-visible .label-discovery__signal {
+.listener-shell .cover-with-play > :is(.cover-play, .cover-queue):focus-visible {
+  background: #171422;
+}
+.listener-shell .cover-play:focus-visible .cover-play__signal {
   display: none;
 }
-.listener-shell .radio-home .label-discovery__play:focus-visible .label-discovery__pause {
+.listener-shell .cover-play:focus-visible .cover-play__pause {
   display: grid;
 }
 @media (hover: hover) and (pointer: fine) {
-  .listener-shell .radio-home .label-discovery__play:hover .label-discovery__signal {
+  .listener-shell .cover-with-play > :is(.cover-play, .cover-queue):hover:not(:disabled) {
+    background: #171422;
+  }
+  .listener-shell .cover-play:hover .cover-play__signal {
     display: none;
   }
-  .listener-shell .radio-home .label-discovery__play:hover .label-discovery__pause {
+  .listener-shell .cover-play:hover .cover-play__pause {
     display: grid;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .listener-shell .radio-home .label-discovery__signal > span {
+  .listener-shell .cover-play__signal > span {
     animation: catalogue-playing-signal 760ms ease-in-out infinite alternate;
   }
-  .listener-shell .radio-home .label-discovery__signal > span:nth-child(2) {
+  .listener-shell .cover-play__signal > span:nth-child(2) {
     animation-delay: -320ms;
   }
-  .listener-shell .radio-home .label-discovery__signal > span:nth-child(3) {
+  .listener-shell .cover-play__signal > span:nth-child(3) {
     animation-delay: -150ms;
   }
 }
@@ -325,8 +484,10 @@
   padding-top: 4rem;
   background: repeating-linear-gradient(155deg, transparent 0 28px, #ffffff08 29px 30px);
 }
-[data-skin="underground"] .listener-shell .label-feature__art {
+[data-skin="underground"] .listener-shell .label-feature__art-slot {
   transform: rotate(-2deg) translateY(1.5rem);
+}
+[data-skin="underground"] .listener-shell .label-feature__art {
   border: 10px solid #e3d6bd;
 }
 [data-skin="underground"] .listener-shell .label-feature__art .artwork {
@@ -349,6 +510,11 @@
 [data-skin="underground"] .listener-shell .curator-note h2 {
   text-transform: uppercase;
   letter-spacing: -0.025em;
+}
+[data-skin="underground"] .listener-shell .label-discovery__details h3,
+[data-skin="underground"] .listener-shell .explore-grid .explore-card .media-card-title {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 600;
 }
 [data-skin="underground"] .listener-shell .label-discovery__card {
   border-top: 7px solid var(--skin-accent);
@@ -406,7 +572,7 @@
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .listener-shell .cover-tilt > :is(.artwork, img),
+  .listener-shell .cover-tilt > :is(.artwork, img, .label-feature__covers),
   .listener-shell .cover-tilt::after {
     transform: perspective(850px) rotateX(var(--cover-tilt-x, 0deg))
       rotateY(var(--cover-tilt-y, 0deg));
@@ -414,7 +580,7 @@
       transform 220ms ease-out,
       opacity 450ms ease;
   }
-  .listener-shell .cover-tilt:hover > :is(.artwork, img),
+  .listener-shell .cover-tilt:hover > :is(.artwork, img, .label-feature__covers),
   .listener-shell .cover-tilt:hover::after {
     transition: opacity 450ms ease;
   }
@@ -468,7 +634,7 @@
     aspect-ratio: 1;
     object-fit: contain;
   }
-  [data-skin="underground"] .listener-shell .label-feature__art {
+  [data-skin="underground"] .listener-shell .label-feature__art-slot {
     transform: rotate(-1deg);
   }
   .listener-shell .radio-home .content-layout {

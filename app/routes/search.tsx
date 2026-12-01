@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { data, Form, Link, useOutletContext } from "react-router";
 
+import { AlbumSnow, SnowClearButton, useWinterSnowSeason } from "~/components/AlbumSnow";
 import { CatalogueCard } from "~/components/CatalogueCard";
 import { DiscoveryFacet } from "~/components/DiscoveryFacet";
 import { SITE_NAME } from "~/config/brand";
@@ -74,6 +75,7 @@ export const meta = () => [{ title: `Search | ${SITE_NAME}` }];
 
 export default function SearchRoute({ loaderData }: Route.ComponentProps) {
   const player = useOutletContext<PlayerOutletContext>();
+  const winterSnow = useWinterSnowSeason();
   const { filters, view, page, pageCount, total, results, options } = loaderData;
   const [searchOpen, setSearchOpen] = useState(Boolean(filters.query));
   const active = Boolean(
@@ -99,9 +101,10 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
     return `/search?${query}`;
   };
   return (
-    <section className="entity-page listener-explore">
-      <h1>Explore</h1>
-      <nav className="explore-tabs" aria-label="Explore views">
+    <section className="entity-page listener-explore" data-winter-snow={winterSnow || undefined}>
+      {winterSnow && <AlbumSnow />}
+      <h1 data-snow-shield>Explore</h1>
+      <nav className="explore-tabs" aria-label="Explore views" data-snow-shield>
         {EXPLORE_VIEWS.map((entry) => (
           <Link key={entry} to={hrefFor(entry)} aria-current={entry === view ? "page" : undefined}>
             {entry}
@@ -113,6 +116,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         method="get"
         preventScrollReset
         className="listener-search"
+        data-snow-shield
       >
         <input type="hidden" name="view" value={view} />
         {!searchOpen && filters.query ? (
@@ -146,7 +150,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
                 <SlidersHorizontal aria-hidden="true" size={20} />
                 {activeCount ? <span className="explore-tool__count">{activeCount}</span> : null}
               </summary>
-              <div className="listener-filters__fields">
+              <div className="listener-filters__fields" data-snow-shield>
                 {options.genres.length || filters.genre ? (
                   <DiscoveryFacet
                     name="genre"
@@ -214,10 +218,13 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
       {results.length ? (
         <ol className="explore-grid" data-view={view}>
           {results.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} data-snow-surface={item.id}>
+              {winterSnow && <SnowClearButton surface={item.id} title={item.release.title} />}
               <CatalogueCard
                 item={item}
                 explore
+                coverPlayback={view === "featured"}
+                showFormat={view !== "videos" && view !== "audio"}
                 isSelected={player.selectedItemId === item.id}
                 isPlaying={player.playingItemId === item.id}
                 isQueued={
@@ -231,7 +238,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         </ol>
       ) : null}
       {pageCount > 1 ? (
-        <nav className="explore-pages" aria-label="Explore pages">
+        <nav className="explore-pages" aria-label="Explore pages" data-snow-shield>
           {page > 1 ? <Link to={hrefFor(view, page - 1)}>Previous</Link> : <span />}
           <span>
             Page {page} of {pageCount}

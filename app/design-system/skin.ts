@@ -4,10 +4,10 @@ const RANDOM_SKINS = SKINS.slice(0, 3);
 export const SKIN_STORAGE_KEY = "sunsyn-site-skin-v1";
 const SKIN_COOKIE = "sunsyn-skin";
 export const SKIN_FAVICONS: Record<Skin, string> = {
-  editorial: "/assets/brand/editorial/station-icon-128.png",
-  underground: "/assets/brand/underground/station-icon-128.png",
-  synth: "/assets/brand/synth/station-icon-128.png",
-  pixel: "/assets/brand/pixel/station-icon-128.png",
+  editorial: "/assets/brand/editorial/favicon-128.png",
+  underground: "/assets/brand/underground/favicon-128.png",
+  synth: "/assets/brand/synth/favicon-128.png",
+  pixel: "/assets/brand/pixel/favicon-128.png",
 };
 export const DEFAULT_SKIN: Skin = "editorial";
 export const showSkinPicker =
