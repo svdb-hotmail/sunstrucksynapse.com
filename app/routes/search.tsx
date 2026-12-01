@@ -105,9 +105,14 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
     <section className="entity-page listener-explore" data-winter-snow={winterSnow || undefined}>
       {winterSnow && <AlbumSnow />}
       <h1 data-snow-shield>Explore</h1>
-      <nav className="explore-tabs" aria-label="Explore views" data-snow-shield>
+      <nav className="explore-tabs" aria-label="Explore views">
         {EXPLORE_VIEWS.map((entry) => (
-          <Link key={entry} to={hrefFor(entry)} aria-current={entry === view ? "page" : undefined}>
+          <Link
+            key={entry}
+            to={hrefFor(entry)}
+            aria-current={entry === view ? "page" : undefined}
+            data-snow-shield
+          >
             {entry}
           </Link>
         ))}
@@ -117,14 +122,13 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         method="get"
         preventScrollReset
         className="listener-search"
-        data-snow-shield
       >
         <input type="hidden" name="view" value={view} />
         {!searchOpen && filters.query ? (
           <input type="hidden" name="q" value={filters.query} />
         ) : null}
         <div className="explore-toolbar">
-          <p className="explore-count" role="status">
+          <p className="explore-count" role="status" data-snow-shield>
             {total
               ? `${total} ${resultNoun}${total === 1 ? "" : "s"}${pageCount > 1 ? ` · page ${page} of ${pageCount}` : ""}`
               : active
@@ -135,6 +139,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
             <button
               type="button"
               className="explore-tool"
+              data-snow-shield
               aria-label={searchOpen ? "Hide search" : "Show search"}
               aria-expanded={searchOpen}
               aria-controls="explore-search-fields"
@@ -146,6 +151,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
             <details className="listener-filters">
               <summary
                 className="explore-tool"
+                data-snow-shield
                 aria-label={`Filters${activeCount ? `, ${activeCount} applied` : ""}`}
               >
                 <SlidersHorizontal aria-hidden="true" size={20} />
@@ -195,8 +201,10 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         </div>
         {searchOpen ? (
           <div id="explore-search-fields" className="explore-search-fields">
-            <label htmlFor="listener-query">Search artists, releases and tracks</label>
-            <div className="listener-search__query">
+            <label htmlFor="listener-query" data-snow-shield>
+              Search artists, releases and tracks
+            </label>
+            <div className="listener-search__query" data-snow-shield>
               <input
                 id="listener-query"
                 name="q"
@@ -211,7 +219,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
           <div id="explore-search-fields" hidden />
         )}
         {active ? (
-          <Link to={`/search?view=${view}`} preventScrollReset>
+          <Link to={`/search?view=${view}`} preventScrollReset data-snow-shield>
             Clear search & filters
           </Link>
         ) : null}

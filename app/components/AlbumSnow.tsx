@@ -192,7 +192,11 @@ function runSnow(canvas: HTMLCanvasElement, page: HTMLElement, context: CanvasRe
     }
     masks = Array.from(page.querySelectorAll("[data-snow-shield]"))
       // Content inside a closed details panel can still report a nonempty rectangle.
-      .filter((element) => !element.closest("details:not([open])"))
+      .filter((element) => {
+        const closedDetails = element.closest("details:not([open])");
+        const summary = closedDetails?.firstElementChild;
+        return !closedDetails || (summary?.matches("summary") && summary.contains(element));
+      })
       .map((element) => element.getBoundingClientRect())
       .filter((rect) => rect.width > 0 && rect.height > 0);
     const count = Math.max(24, Math.min(120, Math.round((view.width * height) / 8500)));
