@@ -10,7 +10,7 @@
 }
 .listener-shell .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
   min-height: 550px;
@@ -37,7 +37,7 @@
   max-width: none;
   margin: 0;
   color: var(--about-ink);
-  font: 500 clamp(3.2rem, 5.8vw, 6.75rem) / 0.99 var(--site-display);
+  font: 500 clamp(2.8rem, 5.2vw, 6rem) / 0.99 var(--site-display);
   letter-spacing: -0.06em;
   overflow-wrap: anywhere;
 }
@@ -68,7 +68,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 460px);
+  width: min(100%, 520px);
   aspect-ratio: 1;
   border-radius: 50%;
   background:
@@ -199,104 +199,50 @@
     700 0.9rem system-ui,
     sans-serif;
 }
+.listener-shell .about-page .about-parent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid var(--site-line);
+  background: var(--site-panel);
+}
+.listener-shell .about-parent a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--site-ink);
+  text-decoration: none;
+}
+.listener-shell .about-parent img,
+.listener-shell .about-parent svg {
+  flex: none;
+}
+.listener-shell .about-parent__caption {
+  display: block;
+  color: var(--site-muted);
+  font-size: 0.8rem;
+}
+.listener-shell .about-parent svg {
+  color: var(--site-accent);
+}
+.listener-shell .about-parent a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.listener-shell .about-parent a.about-parent__terms {
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .listener-shell .contact-dialog .contact h2 {
   font-size: clamp(2rem, 3.4vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: 0;
-}
-.listener-shell .privacy-page {
-  width: min(100% - 2 * clamp(1.25rem, 5vw, 5rem), 1120px);
-  margin: clamp(2rem, 6vw, 5rem) auto clamp(4rem, 9vw, 8rem);
-  padding: 0;
-  color: var(--site-ink);
-}
-.listener-shell .privacy-page__header {
-  max-width: 780px;
-  padding: 0 0 clamp(2rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--site-line);
-}
-.listener-shell .privacy-page__header .eyebrow {
-  margin: 0 0 1.2rem;
-  color: var(--site-accent);
-  font:
-    700 0.72rem/1.3 system-ui,
-    sans-serif;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-.listener-shell .privacy-page__header h1 {
-  margin: 0;
-  color: var(--site-ink);
-  font: 500 clamp(3rem, 8vw, 6.5rem) / 0.98 var(--site-display);
-  letter-spacing: -0.035em;
-}
-.listener-shell .privacy-page__intro {
-  max-width: 48ch;
-  margin: 1.25rem 0 0;
-  color: var(--site-muted);
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
-}
-.listener-shell .privacy-page__updated {
-  margin: 1.5rem 0 0;
-  color: var(--site-muted);
-  font:
-    600 0.72rem/1.4 system-ui,
-    sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.listener-shell .privacy-page__sections {
-  max-width: 900px;
-  counter-reset: privacy-section;
-}
-.listener-shell .privacy-page__sections section {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(1rem, 4vw, 4rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
-  border-bottom: 1px solid var(--site-line);
-  counter-increment: privacy-section;
-}
-.listener-shell .privacy-page__sections h2 {
-  margin: 0;
-  color: var(--site-ink);
-  font: 600 clamp(1.15rem, 2vw, 1.6rem) / 1.2 var(--site-display);
-  letter-spacing: -0.015em;
-}
-.listener-shell .privacy-page__sections h2::before {
-  display: block;
-  margin-bottom: 0.7rem;
-  color: var(--site-accent);
-  content: "0" counter(privacy-section);
-  font:
-    700 0.68rem/1 system-ui,
-    sans-serif;
-  letter-spacing: 0.12em;
-}
-.listener-shell .privacy-page__sections p {
-  max-width: 68ch;
-  margin: 0;
-  color: var(--site-muted);
-  font-size: 1rem;
-  line-height: 1.75;
-}
-.listener-shell .privacy-page__sections a,
-.listener-shell .privacy-page__footer a {
-  color: var(--site-accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-.listener-shell .privacy-page__footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  max-width: 900px;
-  padding-top: 1.5rem;
-  font:
-    700 0.78rem/1.4 system-ui,
-    sans-serif;
-  letter-spacing: 0.04em;
 }
 [data-skin="underground"] .listener-shell .about-page {
   --about-stage: #1b1714;
@@ -307,6 +253,10 @@
 }
 [data-skin="underground"] .listener-shell .about-hero h1 {
   text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+[data-skin="underground"] .listener-shell .about-page .offer-grid h3 {
+  letter-spacing: 0.025em;
 }
 [data-skin="underground"] .listener-shell .about-disc {
   border-radius: 0;
@@ -329,7 +279,7 @@
 }
 @media (max-width: 900px) {
   .listener-shell .about-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(160px, 0.5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 0.65fr);
   }
   .listener-shell .about-page .policy-faq {
     grid-template-columns: 1fr;
@@ -346,11 +296,11 @@
     min-height: 0;
   }
   .listener-shell .about-hero__visual {
-    width: min(70%, 320px);
+    width: min(82%, 360px);
     justify-self: center;
   }
   .listener-shell .about-hero h1 {
-    font-size: clamp(2.8rem, 11vw, 4.8rem);
+    font-size: clamp(2.5rem, 10vw, 4.3rem);
   }
   .listener-shell .about-page .offer-grid {
     grid-template-columns: 1fr;
@@ -368,7 +318,7 @@
 [data-skin="pixel"] .listener-shell .about-hero h1 {
   font-family: var(--site-hero-display);
   font-weight: 400;
-  font-size: clamp(3.2rem, 5.8vw, 6.75rem);
+  font-size: clamp(2.8rem, 4.8vw, 5.65rem);
   letter-spacing: 0.015em;
   overflow-wrap: normal;
 }
@@ -383,6 +333,6 @@
 }
 @media (max-width: 650px) {
   [data-skin="pixel"] .listener-shell .about-hero h1 {
-    font-size: clamp(2.8rem, 11vw, 4.8rem);
+    font-size: clamp(2.4rem, 9.5vw, 4.1rem);
   }
 }

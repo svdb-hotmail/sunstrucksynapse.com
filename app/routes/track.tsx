@@ -12,6 +12,8 @@ import { trackSeo } from "~/services/seo.server";
 import { serializeJsonLd } from "~/utils/json-ld";
 import type { PlayerOutletContext } from "~/types/catalogue";
 
+import { useArtworkSource } from "~/design-system/site-skin-context";
+
 import type { Route } from "./+types/track";
 
 export async function loader({ context, params }: Route.LoaderArgs) {
@@ -62,6 +64,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 };
 
 export default function TrackRoute({ loaderData }: Route.ComponentProps) {
+  const artworkSource = useArtworkSource();
   const player = useOutletContext<PlayerOutletContext>();
   const { item, release } = loaderData.track;
 
@@ -74,7 +77,7 @@ export default function TrackRoute({ loaderData }: Route.ComponentProps) {
       <p className="eyebrow">Track</p>
       <div className="entity-hero">
         <img
-          src={item.artwork.src}
+          src={artworkSource(item.artwork.src)}
           alt={item.artwork.alt}
           width="96"
           height="96"
@@ -116,7 +119,7 @@ export default function TrackRoute({ loaderData }: Route.ComponentProps) {
           <p className="eyebrow">From this release</p>
           <div className="track-release__card">
             <Link to={release.href} aria-label={`View ${release.title}`}>
-              <img src={release.artwork.src} alt="" loading="lazy" />
+              <img src={artworkSource(release.artwork.src)} alt="" loading="lazy" />
             </Link>
             <div>
               <h2 id="track-release-title">

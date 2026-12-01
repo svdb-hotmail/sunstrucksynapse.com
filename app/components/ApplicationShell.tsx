@@ -2,6 +2,7 @@ import type { Ref } from "react";
 import { Link, useLocation } from "react-router";
 import { Header } from "~/components/Header";
 import { MobileNav } from "~/components/MobileNav";
+import { isPolicyPage } from "~/config/policy-pages";
 import { ThemeToggle } from "~/design-system/ThemeToggle";
 import { showSkinPicker } from "~/design-system/skin";
 import { PlayerPanel, type PlayerPanelProps } from "~/components/PlayerPanel";
@@ -23,6 +24,7 @@ export function ApplicationShell({
     pathname === "/" ||
     pathname === "/search" ||
     pathname === "/about" ||
+    isPolicyPage(pathname) ||
     pathname.startsWith("/artists/") ||
     pathname.startsWith("/releases/");
   return (
@@ -46,6 +48,7 @@ export function ApplicationShell({
             About SunSyn
           </Link>
           <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms of Use</Link>
           <Link to="/updates">What’s new</Link>
           <span className="mobile-theme">
             <ThemeToggle />

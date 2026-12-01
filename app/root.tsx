@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
   useLoaderData,
   useLocation,
+  useRouteLoaderData,
 } from "react-router";
 
 import { ApplicationShell } from "~/components/ApplicationShell";
@@ -20,8 +21,14 @@ import {
   THEME_COLORS,
   THEME_INIT_SCRIPT,
 } from "~/design-system/theme";
+import { SiteSkinContext, useDocumentSkin } from "~/design-system/site-skin-context";
 import { loadPublicCatalogue } from "~/repositories/catalogue.server";
-import { DEFAULT_SKIN, SKIN_INIT_SCRIPT } from "~/design-system/skin";
+import {
+  DEFAULT_SKIN,
+  SKIN_FAVICONS,
+  SKIN_INIT_SCRIPT,
+  skinForRequest,
+} from "~/design-system/skin";
 import {
   defaultCatalogueNavigation,
   catalogueLoadingMessage,
@@ -59,11 +66,13 @@ import "./styles/site-skins.css";
 import "./styles/pixel-skin.css";
 import "./styles/explore.css";
 import "./styles/about-skins.css";
+import "./styles/policy-page.css";
 import "./styles/product-releases.css";
 
-export async function loader({ context }: Route.LoaderArgs) {
+export async function loader({ context, request }: Route.LoaderArgs) {
   const { catalogueRepository } = context.get(cloudflareContext);
-  return loadPublicCatalogue(catalogueRepository);
+  const catalogue = await loadPublicCatalogue(catalogueRepository);
+  return { ...catalogue, initialSkin: skinForRequest(request) };
 }
 
 function getThemeColorForDocument(): string {
@@ -76,16 +85,25 @@ function getThemeColorForDocument(): string {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const themeColor = getThemeColorForDocument();
+  const initialSkin = useRouteLoaderData<typeof loader>("root")?.initialSkin ?? DEFAULT_SKIN;
+  const skin = useDocumentSkin(initialSkin);
   const { pathname } = useLocation();
 
   return (
-    <html lang="en" data-theme={DEFAULT_THEME} data-skin={DEFAULT_SKIN} suppressHydrationWarning>
+    <html lang="en" data-theme={DEFAULT_THEME} data-skin={initialSkin} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content={themeColor} suppressHydrationWarning />
+        <link
+          id="site-favicon"
+          rel="icon"
+          type="image/png"
+          sizes="128x128"
+          href={SKIN_FAVICONS[initialSkin]}
+          suppressHydrationWarning
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <link id="site-favicon" rel="icon" href="/assets/favicon.svg" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: SKIN_INIT_SCRIPT }} />
         <Meta />
         <Links />
@@ -100,7 +118,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <a href="/curator">Curator preview</a>
           </aside>
         ) : null}
-        {children}
+        <SiteSkinContext.Provider value={skin}>{children}</SiteSkinContext.Provider>
         <ScrollRestoration />
         <Scripts />
       </body>

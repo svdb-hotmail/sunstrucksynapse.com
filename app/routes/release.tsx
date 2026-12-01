@@ -17,6 +17,8 @@ import { releaseSeo } from "~/services/seo.server";
 import { serializeJsonLd } from "~/utils/json-ld";
 import type { PlayerOutletContext } from "~/types/catalogue";
 
+import { useArtworkSource } from "~/design-system/site-skin-context";
+
 import type { Route } from "./+types/release";
 
 export async function loader({ context, params }: Route.LoaderArgs) {
@@ -53,6 +55,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 };
 
 export default function ReleaseRoute({ loaderData }: Route.ComponentProps) {
+  const artworkSource = useArtworkSource();
   const player = useOutletContext<PlayerOutletContext>();
   const { release, canonicalUrl } = loaderData;
   const [treatment, setTreatment] = useState<IdentityTreatment | null>(null);
@@ -77,11 +80,15 @@ export default function ReleaseRoute({ loaderData }: Route.ComponentProps) {
           {...coverTiltHandlers}
           style={
             {
-              "--pixel-art-url": `url(${JSON.stringify(release.artwork.src)})`,
+              "--pixel-art-url": `url(${JSON.stringify(artworkSource(release.artwork.src))})`,
             } as React.CSSProperties
           }
         >
-          <img src={release.artwork.src} alt={release.artwork.alt} />
+          <img
+            src={artworkSource(release.artwork.src)}
+            alt={release.artwork.alt}
+            fetchPriority="high"
+          />
         </div>
         <div className="identity-hero__copy">
           <span className="identity-kicker">SUNSYN release</span>

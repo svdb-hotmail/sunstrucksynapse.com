@@ -1,7 +1,7 @@
 /* Visitor skin applies to the public listener shell. Light/dark remains independent. */
 [data-skin="editorial"] .listener-shell {
-  --brand-about-art: url("/assets/brand/editorial/about-disc.png");
-  --brand-station-icon: url("/assets/brand/editorial/station-icon-128.png");
+  --brand-about-art: url("/assets/brand/editorial/about-disc.webp");
+  --brand-station-icon: url("/assets/brand/editorial/station-icon-128.webp");
   --site-page: #eee7d9;
   --site-panel: #f7f0e4;
   --site-card: #fffaf1;
@@ -24,8 +24,8 @@
   --site-button-ink: #251d19;
 }
 [data-skin="underground"] .listener-shell {
-  --brand-about-art: url("/assets/brand/underground/about-disc.png");
-  --brand-station-icon: url("/assets/brand/underground/station-icon-128.png");
+  --brand-about-art: url("/assets/brand/underground/about-disc.webp");
+  --brand-station-icon: url("/assets/brand/underground/station-icon-128.webp");
   --site-page: #ebe5d8;
   --site-panel: #f5f0e5;
   --site-card: #fffaf0;
@@ -48,8 +48,8 @@
   --site-button-ink: #151413;
 }
 [data-skin="synth"] .listener-shell {
-  --brand-about-art: url("/assets/brand/synth/about-disc.png");
-  --brand-station-icon: url("/assets/brand/synth/station-icon-128.png");
+  --brand-about-art: url("/assets/brand/synth/about-disc.webp");
+  --brand-station-icon: url("/assets/brand/synth/station-icon-128.webp");
   --site-page: #eae7fa;
   --site-panel: #f5f2ff;
   --site-card: #fffaff;
@@ -305,8 +305,8 @@
 }
 
 [data-skin="pixel"] .listener-shell {
-  --brand-about-art: url("/assets/brand/pixel/about-disc.png");
-  --brand-station-icon: url("/assets/brand/pixel/station-icon-128.png");
+  --brand-about-art: url("/assets/brand/pixel/about-disc.webp");
+  --brand-station-icon: url("/assets/brand/pixel/station-icon-128.webp");
 }
 
 [data-skin] .listener-shell .about-page .about-disc {

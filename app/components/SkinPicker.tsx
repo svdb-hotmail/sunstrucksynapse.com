@@ -1,20 +1,10 @@
-import { useRef, useSyncExternalStore } from "react";
+import { useRef } from "react";
 import { Link } from "react-router";
-import { DEFAULT_SKIN, isSkin, setSkin as applySkin, SKINS } from "~/design-system/skin";
-
-function subscribeSkin(changed: () => void) {
-  const observer = new MutationObserver(changed);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-skin"] });
-  return () => observer.disconnect();
-}
-
-function currentSkin() {
-  const skin = document.documentElement.dataset.skin;
-  return isSkin(skin) ? skin : DEFAULT_SKIN;
-}
+import { setSkin as applySkin, SKINS } from "~/design-system/skin";
+import { useDocumentSkin } from "~/design-system/site-skin-context";
 
 export function SkinPicker() {
-  const skin = useSyncExternalStore(subscribeSkin, currentSkin, () => DEFAULT_SKIN);
+  const skin = useDocumentSkin();
   const menu = useRef<HTMLDetailsElement>(null);
 
   return (

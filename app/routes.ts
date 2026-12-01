@@ -15,6 +15,7 @@ const routes = [
   route("updates", "routes/updates.tsx"),
   route("api/events", "routes/api-events.ts"),
   route("privacy", "routes/privacy.tsx"),
+  route("terms", "routes/terms.tsx"),
   route("submission-terms", "routes/submission-terms.tsx"),
   route("takedown", "routes/takedown.tsx"),
   route("submit/:invitationToken", "routes/submission.tsx"),
