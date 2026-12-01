@@ -77,6 +77,7 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
   const player = useOutletContext<PlayerOutletContext>();
   const winterSnow = useWinterSnowSeason();
   const { filters, view, page, pageCount, total, results, options } = loaderData;
+  const resultNoun = view === "videos" ? "video" : "track";
   const [searchOpen, setSearchOpen] = useState(Boolean(filters.query));
   const active = Boolean(
     filters.query || filters.genre || filters.mood || filters.year || filters.process,
@@ -125,10 +126,10 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
         <div className="explore-toolbar">
           <p className="explore-count" role="status">
             {total
-              ? `${total} ${total === 1 ? "track" : "tracks"}${pageCount > 1 ? ` · page ${page} of ${pageCount}` : ""}`
+              ? `${total} ${resultNoun}${total === 1 ? "" : "s"}${pageCount > 1 ? ` · page ${page} of ${pageCount}` : ""}`
               : active
-                ? "No tracks match here. Clear a filter or choose another view."
-                : "No tracks in this view yet. Choose another view."}
+                ? `No ${resultNoun}s match here. Clear a filter or choose another view.`
+                : `No ${resultNoun}s in this view yet. Choose another view.`}
           </p>
           <div className="explore-toolbar__actions">
             <button
