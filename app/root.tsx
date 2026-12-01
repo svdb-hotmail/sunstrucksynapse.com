@@ -61,10 +61,6 @@ import "./styles/explore.css";
 import "./styles/about-skins.css";
 import "./styles/product-releases.css";
 
-export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/assets/favicon.svg", type: "image/svg+xml" },
-];
-
 export async function loader({ context }: Route.LoaderArgs) {
   const { catalogueRepository } = context.get(cloudflareContext);
   return loadPublicCatalogue(catalogueRepository);
@@ -89,6 +85,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content={themeColor} suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <link id="site-favicon" rel="icon" href="/assets/favicon.svg" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: SKIN_INIT_SCRIPT }} />
         <Meta />
         <Links />

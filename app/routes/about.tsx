@@ -1,9 +1,11 @@
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 
+import { AboutDisc } from "~/components/AboutDisc";
 import { ContactDialog } from "~/components/ContactDialog";
 import { Offerings } from "~/components/Offerings";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/config/brand";
 import { offerings } from "~/data/site";
+import type { PlayerOutletContext } from "~/types/catalogue";
 
 import type { Route } from "./+types/about";
 
@@ -20,6 +22,7 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export default function AboutRoute() {
+  const player = useOutletContext<PlayerOutletContext>();
   return (
     <article className="about-page">
       <header className="about-hero">
@@ -36,9 +39,7 @@ export default function AboutRoute() {
           </p>
         </div>
         <div className="about-hero__visual" aria-hidden="true">
-          <div className="about-disc">
-            <span>SS</span>
-          </div>
+          <AboutDisc isPlaying={Boolean(player?.playingItemId)} />
         </div>
       </header>
 
