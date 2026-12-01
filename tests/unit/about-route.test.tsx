@@ -79,7 +79,9 @@ describe("about route composition", () => {
     expect(markup).toMatch(
       /<h1[^>]*>[\s\S]*Music chosen[\s\S]*by people,[\s\S]*made with intent\.[\s\S]*<\/h1>/,
     );
-    expect(markup).toContain("SunSyn Radio is a human-curated place");
+    expect(markup).toContain(
+      "SunSyn Radio features human-curated music and videos — using AI to amplify versus",
+    );
     expect(markup).toContain('id="about"');
     expect(markup).toContain("What guides us");
     expect(markup.match(/<article>/g)).toHaveLength(3);
@@ -89,15 +91,16 @@ describe("about route composition", () => {
     expect(markup).not.toContain("Listening first");
     expect(markup).not.toContain(">04<");
 
-    expect(markup).toContain("Policy questions");
+    expect(markup).toContain("FAQ");
     expect(markup.match(/<details>/g)).toHaveLength(3);
     expect(markup).toContain("How is personal information handled?");
-    expect(markup).toContain("What should I know before submitting work?");
+    expect(markup).toContain("How do you find new artists?");
+    expect(markup).toContain("scouting selectively for artists and bands");
+    expect(markup).not.toContain('href="/submission-terms"');
     expect(markup).toContain("How do I report a rights concern?");
 
     for (const [href, name] of [
       ["/privacy", "Read the privacy notice"],
-      ["/submission-terms", "Read the submission terms"],
       ["/takedown", "Read the takedown process"],
     ] as const) {
       expect(markup).toMatch(new RegExp(`href="${href}"[^>]*>${name}<`));

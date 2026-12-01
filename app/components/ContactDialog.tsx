@@ -9,9 +9,7 @@ export function ContactDialog() {
     <>
       <section className="contact-launch" aria-labelledby="contact-launch-heading">
         <div>
-          <p className="eyebrow">Contact</p>
-          <h2 id="contact-launch-heading">Have something thoughtful to share?</h2>
-          <p>Talk to us about the radio, an artist or release, visual work, or collaboration.</p>
+          <h2 id="contact-launch-heading">Get in touch</h2>
         </div>
         <button type="button" onClick={() => dialogRef.current?.showModal()}>
           Contact SunSyn

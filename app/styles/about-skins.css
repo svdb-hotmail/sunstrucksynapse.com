@@ -153,14 +153,9 @@
   grid-row: 1;
   margin-bottom: 0.5rem;
 }
-.listener-shell .about-page .policy-faq-intro {
-  grid-column: 1;
-  grid-row: 2;
-  color: var(--site-muted);
-}
 .listener-shell .about-page .policy-accordion {
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 1;
   border-top: 1px solid var(--site-line);
 }
 .listener-shell .about-page .policy-accordion details {
@@ -340,7 +335,6 @@
     grid-template-columns: 1fr;
   }
   .listener-shell .about-page .policy-faq .section-title,
-  .listener-shell .about-page .policy-faq-intro,
   .listener-shell .about-page .policy-accordion {
     grid-column: 1;
     grid-row: auto;

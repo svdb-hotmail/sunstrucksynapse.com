@@ -1,4 +1,5 @@
 import { data, Link, useOutletContext } from "react-router";
+import { coverTiltHandlers } from "~/design-system/cover-tilt";
 import { useEffect, useRef, useState } from "react";
 
 import { ListenerIcon } from "~/design-system/ListenerIcon";
@@ -141,12 +142,14 @@ export default function Home({ loaderData }: Partial<Route.ComponentProps>) {
           aria-labelledby="feature-title"
           data-identity
           data-treatment="palette"
+          data-playing={Boolean(player.playingItemId) || undefined}
           style={identityStyle(featured.release.slug, featuredPalette)}
         >
           <Link
-            className="label-feature__art"
+            className="label-feature__art cover-tilt"
             to={featured.release.href}
             aria-label={`View ${featured.release.title}`}
+            {...coverTiltHandlers}
             style={
               {
                 "--pixel-art-url": `url(${JSON.stringify(featured.artwork.src)})`,

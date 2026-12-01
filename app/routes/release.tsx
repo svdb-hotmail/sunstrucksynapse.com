@@ -1,4 +1,5 @@
 import { Link, useOutletContext } from "react-router";
+import { coverTiltHandlers } from "~/design-system/cover-tilt";
 import { useState } from "react";
 
 import { EntityTrackList } from "~/components/EntityTrackList";
@@ -72,7 +73,8 @@ export default function ReleaseRoute({ loaderData }: Route.ComponentProps) {
       <IdentityPreviewControls treatment={activeTreatment} onChange={setTreatment} />
       <section className="identity-hero" aria-labelledby="release-title">
         <div
-          className="identity-hero__art"
+          className="identity-hero__art cover-tilt"
+          {...coverTiltHandlers}
           style={
             {
               "--pixel-art-url": `url(${JSON.stringify(release.artwork.src)})`,

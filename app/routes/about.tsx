@@ -31,8 +31,8 @@ export default function AboutRoute() {
             <em>made with intent.</em>
           </h1>
           <p className="about-summary">
-            SunSyn Radio is a human-curated place for music and visual work made with clear creative
-            direction—including work made with AI-assisted tools.
+            SunSyn Radio features human-curated music and videos — using AI to amplify versus
+            replace creativity.
           </p>
         </div>
         <div className="about-hero__visual" aria-hidden="true">
@@ -49,10 +49,9 @@ export default function AboutRoute() {
             <span className="section-icon" aria-hidden="true">
               {"\u2600"}
             </span>
-            Policy questions
+            FAQ
           </h2>
         </div>
-        <p className="policy-faq-intro">Plain answers first. Full policies remain available.</p>
         <div className="policy-accordion">
           <details>
             <summary>How is personal information handled?</summary>
@@ -65,13 +64,12 @@ export default function AboutRoute() {
             </div>
           </details>
           <details>
-            <summary>What should I know before submitting work?</summary>
+            <summary>How do you find new artists?</summary>
             <div>
               <p>
-                Submitters must control the relevant rights, disclose collaborators and generated
-                material, and understand that review does not guarantee publication.
+                We’re currently scouting selectively for artists and bands whose work fits the
+                radio. Our curation is hands-on, and we’re not running an open submissions process.
               </p>
-              <Link to="/submission-terms">Read the submission terms</Link>
             </div>
           </details>
           <details>

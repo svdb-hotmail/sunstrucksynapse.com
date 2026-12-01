@@ -1029,11 +1029,6 @@ video.protected-media {
   margin: 0 var(--content-padding);
 }
 
-.policy-faq-intro {
-  margin: 0 0 var(--space-3);
-  color: var(--color-content-secondary);
-}
-
 .policy-accordion {
   border-top: var(--border-subtle);
 }

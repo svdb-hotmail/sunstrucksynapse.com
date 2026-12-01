@@ -100,7 +100,6 @@ export default function SearchRoute({ loaderData }: Route.ComponentProps) {
   };
   return (
     <section className="entity-page listener-explore">
-      <p className="eyebrow">Discover the catalogue</p>
       <h1>Explore</h1>
       <nav className="explore-tabs" aria-label="Explore views">
         {EXPLORE_VIEWS.map((entry) => (
