@@ -118,9 +118,11 @@
 }
 .listener-shell .listener-explore[data-winter-snow] .explore-grid > li {
   position: relative;
+  transition: transform 160ms ease;
 }
-.listener-shell .listener-explore[data-winter-snow] .explore-card:hover {
+.listener-shell .listener-explore[data-winter-snow] .explore-grid > li:has(> .explore-card:hover) {
   z-index: 4;
+  transform: translateY(-3px);
 }
 .listener-shell .explore-grid .explore-card {
   position: relative;
@@ -142,6 +144,9 @@
 .listener-shell .explore-grid .explore-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 32px rgb(0 0 0 / 0.16);
+}
+.listener-shell .listener-explore[data-winter-snow] .explore-card:hover {
+  transform: none;
 }
 .listener-shell .explore-grid .explore-card[data-selected="true"] {
   border-color: var(--site-accent);

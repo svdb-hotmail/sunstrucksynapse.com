@@ -9,6 +9,27 @@ export interface ProductRelease {
 /** Newest first. Published entries remain here when a new version is added. */
 export const PRODUCT_RELEASES = [
   {
+    version: "0.1.4",
+    date: null,
+    title: "A clearer feature and snow that sticks",
+    summary: "See the featured track and artist at a glance, and watch snowballs form on covers.",
+    groups: [
+      {
+        heading: "Home",
+        items: [
+          "The featured album shows the artist with an accent colored person icon and the track title beneath it.",
+          "Select the featured cover to open the release, or choose Next Feature to see another track.",
+        ],
+      },
+      {
+        heading: "Seasonal snow",
+        items: [
+          "Settled snow follows covers as you browse Home and Explore. Larger clumps form snowballs that burst into powder.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.3",
     date: null,
     title: "More ways to play from the cover",
